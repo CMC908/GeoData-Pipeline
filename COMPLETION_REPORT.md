@@ -17,6 +17,7 @@ verified**, what was **written but not executed**, and what is **not done**.
 | Static checks | ruff: all checks pass; mypy: no issues in 57 files |
 | Streamlit dashboard, 9 pages | all pages render with no exceptions (Streamlit AppTest); real screenshots taken with headless Chrome → `outputs/screenshots/` |
 | Notebooks 01–03 | executed with no errors; notebook 02 recomputes the nearest-fault distances independently and matches the pipeline exactly (max difference 0.0 m) |
+| Release ZIP `../GeoData_Pipeline_Complete.zip` | 45.1 MB, 210 files. Extracted to a clean folder: every file matches the SHA-256 manifest, no absolute paths (code, notebooks, JSON, HTML), no `.env`/`.git`/`.venv`. Unit tests pass from the extracted copy. A full `--offline --no-db --full` run from the extracted copy reproduced 240,950 records |
 | Local git repository | commits on `main`, **no remote configured, nothing pushed** |
 
 ## Database (PostgreSQL 18.7 + PostGIS 3.7.0, Homebrew, verified)

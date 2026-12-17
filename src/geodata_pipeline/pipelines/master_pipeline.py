@@ -101,7 +101,7 @@ def step_identify_datasets(ctx: MasterContext) -> int:
             continue
         raw = raw_path_for(ctx, key, ds)
         plan.append({"key": key, "kind": ds["kind"], "target_table": ds["target_table"],
-                     "data_type": ds["data_type"], "cached": raw.exists(), "raw_path": raw.as_posix()})
+                     "data_type": ds["data_type"], "cached": raw.exists(), "raw_path": relpath(raw, ctx.root)})
     if not plan:
         raise ValueError("No datasets selected")
     ctx.state["plan"] = plan

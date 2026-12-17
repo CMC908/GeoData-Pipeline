@@ -119,9 +119,11 @@ def verify(zpath: Path, manifest: dict, run_tests: bool) -> bool:
                 ok = False
         abs_hits = []
         for f in manifest["files"]:
-            if f["path"].endswith((".py", ".yaml", ".md", ".sh", ".ps1", ".bat", ".toml", ".yml")):
+            if f["path"].endswith((".py", ".yaml", ".md", ".sh", ".ps1", ".bat", ".toml", ".yml", ".ipynb",
+                                   ".json", ".jsonl", ".html", ".txt", ".sql")):
                 txt = (base / f["path"]).read_text(encoding="utf-8", errors="ignore")
-                if str(ROOT.parent) in txt or "/Users/" in txt:
+                home_markers = ["/" + "Users" + "/", "/" + "home" + "/", "C:" + "\\" + "Users"]
+                if str(ROOT.parent) in txt or any(m in txt for m in home_markers):
                     abs_hits.append(f["path"])
         if abs_hits:
             print(f"FAIL absolute local paths found in: {abs_hits}")

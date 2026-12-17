@@ -8,3 +8,7 @@
 {"run_id": "97a543e4bee54fc2baa785678c493571", "pipeline": "master", "status": "partial", "started_utc": "2026-12-17T08:47:34+00:00", "finished_utc": "2026-12-17T08:47:45+00:00", "total_s": 11.11, "total_records": 240950}
 {"run_id": "eb832c1256e84ce2b199972216953526", "pipeline": "master", "status": "partial", "started_utc": "2026-12-17T08:47:46+00:00", "finished_utc": "2026-12-17T08:47:51+00:00", "total_s": 5.59, "total_records": 240950}
 {"run_id": "318b6e228d574c8a80f4c56f36d357b6", "pipeline": "master", "status": "partial", "started_utc": "2026-12-17T08:59:08+00:00", "finished_utc": "2026-12-17T08:59:19+00:00", "total_s": 11.09, "total_records": 240950}
+{"run_id": "a56f2917dd214bfa9c10be0021c6acd8", "pipeline": "master", "status": "failed", "started_utc": "2026-12-17T09:37:32+00:00", "finished_utc": "2026-12-17T09:37:36+00:00", "total_s": 0.92, "total_records": null}
+{"run_id": "a56f2917dd214bfa9c10be0021c6acd8", "pipeline": "master", "status": "succeeded", "started_utc": "2026-12-17T09:37:44+00:00", "finished_utc": "2026-12-17T09:37:54+00:00", "total_s": 9.95, "total_records": 240950}
+{"run_id": "331eee932b504957bfc29c134d302ee6", "pipeline": "master", "status": "succeeded", "started_utc": "2026-12-17T09:37:59+00:00", "finished_utc": "2026-12-17T09:38:05+00:00", "total_s": 6.17, "total_records": 240950}
+{"run_id": "16c9a69c22df47c18857826d05a3f34a", "pipeline": "master", "status": "succeeded", "started_utc": "2026-12-17T09:52:11+00:00", "finished_utc": "2026-12-17T09:52:24+00:00", "total_s": 13.26, "total_records": 240950}

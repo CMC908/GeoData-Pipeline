@@ -1,15 +1,23 @@
 benchmark,variant,records,repeats,median_s,iqr_s,min_s,max_s,cv_pct,records_per_s,peak_mem_increase_mb,file_mb,identical_results
-csv_reading,full read,518241,2,0.0493,0.0017,0.0476,0.051,3.4,10511987.8,9.8,,
-csv_reading,"chunked (50,000 rows)",518241,2,0.0478,0.0003,0.0474,0.0481,0.7,10853214.7,0.0,,
-vector_write,GeoJSON,44476,2,0.7583,0.0118,0.7465,0.7701,1.6,58652.2,2.8,41.26,
-vector_read,GeoJSON,44476,2,0.4865,0.0013,0.4852,0.4878,0.3,91420.3,22.6,41.26,
-vector_write,Shapefile,44476,2,0.246,0.0039,0.2421,0.2499,1.6,180796.7,0.0,49.05,
-vector_read,Shapefile,44476,2,0.1227,0.0009,0.1218,0.1235,0.7,362625.4,19.8,49.05,
-vector_write,GeoPackage,44476,2,0.2252,0.0007,0.2245,0.2259,0.3,197495.6,0.1,31.74,
-vector_read,GeoPackage,44476,2,0.0988,0.0011,0.0976,0.0999,1.2,450389.9,17.6,31.74,
-vector_write,GeoParquet,44476,2,0.0601,0.0007,0.0594,0.0608,1.2,740033.3,16.9,10.46,
-vector_read,GeoParquet,44476,2,0.035,0.0013,0.0337,0.0364,3.9,1268930.1,13.7,10.46,
-raster_sampling_all_samples,windowed read,3493,2,0.01,0.0001,0.01,0.0101,0.5,347562.2,0.1,,True
-raster_sampling_all_samples,full-band read,3493,2,0.0095,0.0001,0.0094,0.0095,0.5,369629.6,0.1,,True
-raster_sampling_local_area,windowed read,371,2,0.003,0.0,0.003,0.003,0.0,123666.7,0.1,,True
-raster_sampling_local_area,full-band read,371,2,0.0085,0.0,0.0085,0.0085,0.0,43647.1,0.0,,True
+csv_reading,full read,518241,5,0.0462,0.0006,0.0457,0.0467,0.8,11217337.7,10.9,,
+csv_reading,"chunked (50,000 rows)",518241,5,0.0446,0.0002,0.0446,0.045,0.4,11619753.4,0.0,,
+vector_write,GeoJSON,44476,5,0.7676,0.0055,0.7641,0.7734,0.4,57941.6,0.0,41.26,
+vector_read,GeoJSON,44476,5,0.4842,0.0041,0.4822,0.4878,0.5,91854.6,24.4,41.26,
+vector_write,Shapefile,44476,5,0.2358,0.0143,0.2219,0.2445,3.7,188617.5,0.0,49.05,
+vector_read,Shapefile,44476,5,0.1209,0.0003,0.1207,0.1244,1.2,367874.3,20.2,49.05,
+vector_write,GeoPackage,44476,5,0.2268,0.0027,0.2251,0.2292,0.7,196102.3,0.0,31.74,
+vector_read,GeoPackage,44476,5,0.0947,0.0002,0.0945,0.0951,0.2,469651.5,18.1,31.74,
+vector_write,GeoParquet,44476,5,0.0577,0.0017,0.056,0.059,1.9,770814.6,17.2,10.46,
+vector_read,GeoParquet,44476,5,0.0349,0.0006,0.0337,0.0356,1.8,1274384.0,8.7,10.46,
+raster_sampling_all_samples,windowed read,3493,5,0.0089,0.0001,0.0088,0.0089,0.6,392471.9,0.0,,True
+raster_sampling_all_samples,full-band read,3493,5,0.0085,0.0001,0.0085,0.0086,0.6,410941.2,0.0,,True
+raster_sampling_local_area,windowed read,371,5,0.0019,0.0001,0.0018,0.002,3.9,195263.2,0.0,,True
+raster_sampling_local_area,full-band read,371,5,0.0076,0.0001,0.0076,0.0077,0.6,48815.8,0.0,,True
+db_loading_5k_rows,row-by-row INSERT,5000,5,0.2554,0.0008,0.2543,0.2578,0.5,19577.1,0.0,,
+db_loading_5k_rows,executemany,5000,5,0.0839,0.0062,0.079,0.0858,3.6,59594.8,0.0,,
+db_loading_5k_rows,COPY,5000,5,0.0437,0.0037,0.0432,0.0482,4.7,114416.5,0.0,,
+db_loading_83k_rows,COPY,83037,5,0.8116,0.0106,0.7652,0.8171,2.4,102312.7,0.0,,
+query_samples_within_500m_of_faults,GiST index,11176,5,0.066,0.0002,0.0654,0.0667,0.6,169333.3,0.0,,
+query_geology_in_bbox,GiST index,1142,5,0.0017,0.0,0.0016,0.0018,3.7,671764.7,0.0,,
+query_samples_within_500m_of_faults,no index (sequential scan),11176,3,145.1612,1.6095,142.4096,145.6286,1.0,77.0,0.3,,
+query_geology_in_bbox,no index (sequential scan),1142,5,0.0161,0.0012,0.0154,0.0177,5.3,70931.7,0.0,,

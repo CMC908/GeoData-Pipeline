@@ -6,6 +6,7 @@ from __future__ import annotations
 
 import geopandas as gpd
 import pandas as pd
+import psycopg
 import pytest
 from shapely.geometry import LineString, MultiPolygon, Point, Polygon
 from sqlalchemy import text
@@ -91,7 +92,8 @@ def test_transaction_rolls_back_on_error(engine, dataset):
     with engine.begin() as c:
         bl.replace_dataset_rows(c, "geochemical_samples", dataset, _samples(), cols)
     bad = _samples().assign(sample_id=["A", "A", "B"])  # violates UNIQUE (dataset_id, sample_id)
-    with pytest.raises((IntegrityError, DBAPIError)), engine.begin() as c:
+    # COPY runs on the raw psycopg connection, so the driver's own error type is raised
+    with pytest.raises((IntegrityError, DBAPIError, psycopg.Error)), engine.begin() as c:
         bl.replace_dataset_rows(c, "geochemical_samples", dataset, bad, cols)
     with engine.connect() as c:  # the original rows survive
         assert bl.table_count(c, "geochemical_samples", dataset) == 3
@@ -127,10 +129,11 @@ def test_spatial_queries_use_metres(engine, dataset):
                                  "target_table": "geological_structures"}, {})
         bl.replace_dataset_rows(c, "geochemical_samples", dataset, _samples(1), ["sample_id", "sample_type",
                                                                                  "attributes", "geom"])
-        f = gpd.GeoDataFrame({"name": ["F"]}, geometry=[LineString([(139.5, -20.499), (139.6, -20.499)])],
+        f = gpd.GeoDataFrame({"source_feature_id": ["F1"], "name": ["F"]},
+                             geometry=[LineString([(139.5, -20.499), (139.6, -20.499)])],
                              crs=4326)
         f["geometry"] = f.geometry.apply(lambda g: __import__("shapely").MultiLineString([g]))
-        bl.replace_dataset_rows(c, "geological_structures", fid, f, ["name", "geom"])
+        bl.replace_dataset_rows(c, "geological_structures", fid, f, ["source_feature_id", "name", "geom"])
     sql = ("SELECT count(*) AS n FROM geodata.geochemical_samples s JOIN geodata.geological_structures f "
            "ON ST_DWithin(s.geom::geography, f.geom::geography, :d) WHERE s.dataset_id = :sd")
     assert run_readonly(engine, sql, {"d": 500, "sd": dataset})["n"].iloc[0] == 1

@@ -1,0 +1,116 @@
+{
+  "run_id": "16c9a69c22df47c18857826d05a3f34a",
+  "dataset": "database",
+  "total_records": 190052,
+  "valid_records": 190052,
+  "invalid_records": 0,
+  "missing_values_total": 0,
+  "duplicate_records": 0,
+  "geometry_errors": 0,
+  "crs_problems": 0,
+  "flagged_outliers": 0,
+  "warnings": 0,
+  "errors": 0,
+  "missing_values": {},
+  "crs_problem_details": [],
+  "warning_messages": [],
+  "error_messages": [],
+  "issues": [],
+  "extra": {
+    "checks": {
+      "geology.rows": {
+        "expected": 44476,
+        "in_database": 44476
+      },
+      "faults.rows": {
+        "expected": 56516,
+        "in_database": 56516
+      },
+      "mineral_occurrences.rows": {
+        "expected": 2520,
+        "in_database": 2520
+      },
+      "geochemistry.rows": {
+        "expected": 3493,
+        "in_database": 3493
+      },
+      "geochemistry.results": {
+        "expected": 23221,
+        "in_database": 23221
+      },
+      "gravity_stations.rows": {
+        "expected": 83037,
+        "in_database": 83037
+      },
+      "magnetics.rows": {
+        "expected": 1,
+        "in_database": 1
+      },
+      "dem.rows": {
+        "expected": 1,
+        "in_database": 1
+      },
+      "province.rows": {
+        "expected": 4,
+        "in_database": 4
+      },
+      "local_government_areas.rows": {
+        "expected": 4,
+        "in_database": 4
+      },
+      "geological_units": {
+        "invalid_geometries": 0,
+        "srids": [
+          4326
+        ],
+        "outside_bbox": 0
+      },
+      "geological_structures": {
+        "invalid_geometries": 0,
+        "srids": [
+          4326
+        ],
+        "outside_bbox": 0
+      },
+      "mineral_occurrences": {
+        "invalid_geometries": 0,
+        "srids": [
+          4326
+        ],
+        "outside_bbox": 0
+      },
+      "geochemical_samples": {
+        "invalid_geometries": 0,
+        "srids": [
+          4326
+        ],
+        "outside_bbox": 0
+      },
+      "geophysical_measurements": {
+        "invalid_geometries": 0,
+        "srids": [
+          4326
+        ],
+        "outside_bbox": 0
+      },
+      "geographic_boundaries": {
+        "invalid_geometries": 0,
+        "srids": [
+          4326
+        ],
+        "outside_bbox": 0
+      },
+      "tables_with_gist_index": [
+        "datasets",
+        "geochemical_samples",
+        "geographic_boundaries",
+        "geological_structures",
+        "geological_units",
+        "geophysical_measurements",
+        "mineral_occurrences",
+        "raster_layers"
+      ],
+      "integrated_samples": 3493
+    }
+  }
+}

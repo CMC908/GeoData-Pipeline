@@ -121,7 +121,7 @@ def run_named(engine: Engine, name: str, params: dict[str, Any] | None = None, l
 
 
 def table_summaries(engine: Engine) -> pd.DataFrame:
-    sql = """SELECT c.relname AS table_name, c.reltuples::bigint AS estimated_rows,
+    sql = """SELECT c.relname AS table_name, NULLIF(c.reltuples, -1)::bigint AS estimated_rows,
                     pg_size_pretty(pg_total_relation_size(c.oid)) AS total_size,
                     (SELECT count(*) FROM pg_index i WHERE i.indrelid = c.oid) AS n_indexes
              FROM pg_class c JOIN pg_namespace n ON n.oid = c.relnamespace

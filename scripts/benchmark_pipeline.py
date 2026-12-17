@@ -127,6 +127,13 @@ def main(argv: list[str] | None = None) -> int:
         sections.append(f"### {bench}\n\n{md_table(g, cols + extra)}\n")
     findings = []
     for bench in [b for b in df["benchmark"].unique() if b.startswith("db_loading")]:
+        g = df[df["benchmark"] == bench].set_index("variant")
+        if set(g.index) == {"COPY"}:
+            r = g.loc["COPY"]
+            findings.append(f"- **{bench}**: COPY only, {int(r['records']):,} rows in {r['median_s']:.2f} s median "
+                            f"({r['records_per_s']:,.0f} rows/s); the row-by-row baselines are skipped above "
+                            "20,000 rows to keep the run bounded.")
+            continue
         findings.append(f"- **{bench}**: COPY vs row-by-row INSERT {speedup(df, bench, 'COPY', 'row-by-row INSERT')}"
                         f"; COPY vs executemany {speedup(df, bench, 'COPY', 'executemany')} faster (median).")
     for bench in ("query_samples_within_500m_of_faults", "query_geology_in_bbox"):

@@ -329,7 +329,16 @@ def step_load_database(ctx: MasterContext) -> int:
     base = ctx.cfg.get("integration", {}).get("base")
     geo = next((r for r in results if r["key"] == base), None)
     n_int = _load_integrated(ctx, engine, geo["dataset_id"]) if geo else 0
-    ctx.state["db_load"] = {"migrations_applied": applied, "datasets": results, "integrated_rows": n_int}
+    # refresh planner statistics for tables whose rows changed, so spatial indexes are chosen correctly
+    changed = sorted({ctx.products[r["key"]].table for r in results if r["status"] != "unchanged"}
+                     | ({"geochemical_results"} if any(r["status"] != "unchanged" and ctx.products[r["key"]].extra
+                                                       for r in results) else set())
+                     | ({"integrated_samples", "datasets"} if n_int else set()))
+    with engine.connect().execution_options(isolation_level="AUTOCOMMIT") as c:
+        for table in changed:
+            c.execute(text(f"ANALYZE geodata.{table}"))
+    ctx.state["db_load"] = {"migrations_applied": applied, "datasets": results, "integrated_rows": n_int,
+                            "analyzed_tables": changed}
     for r in results:
         log.info("DB %-24s %-9s rows=%s", r["key"], r["status"], r["rows"])
     return sum(r["rows"] for r in results) + n_int

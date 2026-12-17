@@ -12,7 +12,7 @@ defines an Ubuntu run but **has not been executed** (the repository has not been
 | RAM | 4 GB | peak process memory 1.34 GB during a full run |
 | Disk | 2 GB free | virtual environment 1.0 GB (with test/notebook tools), data 141 MB, outputs 12 MB |
 | Network | for the first download only | ~150 MB downloaded; first run including download ≈ 6 min on the test connection |
-| PostgreSQL + PostGIS | 14+ / 3.x (optional: everything except steps 08–09 works without) | PostgreSQL 18, PostGIS 3.6 |
+| PostgreSQL + PostGIS | 14+ / 3.x (optional: everything except steps 08–09 works without) | PostgreSQL 18.7, PostGIS 3.7.0 |
 
 No system GDAL is needed: the rasterio, pyogrio and pyproj wheels include GDAL and PROJ.
 

@@ -123,7 +123,7 @@ def upsert_dataset(conn: Connection, source_id: int, region_id: str, key: str, d
         "INSERT INTO geodata.datasets (source_id, region_id, dataset_key, title, data_type, target_table, "
         "file_format, source_crs, record_count, raw_path, raw_sha256, downloaded_at, version_info, extent) "
         "VALUES (:s, :r, :k, :t, :dt, :tt, :ff, :sc, :rc, :rp, :rs, CAST(:da AS timestamptz), CAST(:vi AS jsonb), "
-        "CASE WHEN :ex IS NULL THEN NULL ELSE ST_GeomFromEWKB(decode(:ex, 'hex')) END) "
+        "CASE WHEN CAST(:ex AS text) IS NULL THEN NULL ELSE ST_GeomFromEWKB(decode(CAST(:ex AS text), 'hex')) END) "
         "ON CONFLICT (region_id, dataset_key) DO UPDATE SET source_id = EXCLUDED.source_id, title = EXCLUDED.title, "
         "data_type = EXCLUDED.data_type, target_table = EXCLUDED.target_table, file_format = EXCLUDED.file_format, "
         "source_crs = EXCLUDED.source_crs, record_count = EXCLUDED.record_count, raw_path = EXCLUDED.raw_path, "

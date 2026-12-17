@@ -1,7 +1,7 @@
 {
   "title": "Mount Isa - Cloncurry corridor, Queensland, Australia",
-  "generated_utc": "2026-12-17T08:59:14+00:00",
-  "run_id": "318b6e228d574c8a80f4c56f36d357b6",
+  "generated_utc": "2026-12-17T09:52:19+00:00",
+  "run_id": "16c9a69c22df47c18857826d05a3f34a",
   "datasets": [
     {
       "dataset": "geology",
@@ -51,13 +51,19 @@
         }
       ],
       "extra": {
-        "extent_overlap_fraction": 0.6141,
-        "extent": [
-          138.74594,
-          -21.80582,
-          141.0702,
-          -19.54288
-        ]
+        "restored_summary": {
+          "dataset": "geology",
+          "total_records": 44489,
+          "valid_records": 44489,
+          "invalid_records": 0,
+          "missing_values_total": 0,
+          "duplicate_records": 0,
+          "geometry_errors": 108,
+          "crs_problems": 0,
+          "flagged_outliers": 0,
+          "warnings": 1,
+          "errors": 0
+        }
       }
     },
     {
@@ -115,13 +121,19 @@
         }
       ],
       "extra": {
-        "extent_overlap_fraction": 0.8892,
-        "extent": [
-          138.98671,
-          -21.56674,
-          140.93275,
-          -19.70017
-        ]
+        "restored_summary": {
+          "dataset": "faults",
+          "total_records": 56529,
+          "valid_records": 56529,
+          "invalid_records": 0,
+          "missing_values_total": 53654,
+          "duplicate_records": 0,
+          "geometry_errors": 13,
+          "crs_problems": 0,
+          "flagged_outliers": 0,
+          "warnings": 2,
+          "errors": 0
+        }
       }
     },
     {
@@ -152,13 +164,19 @@
       "error_messages": [],
       "issues": [],
       "extra": {
-        "extent_overlap_fraction": 1.0,
-        "extent": [
-          139.09922,
-          -21.48774,
-          140.89576,
-          -19.80019
-        ]
+        "restored_summary": {
+          "dataset": "mineral_occurrences",
+          "total_records": 2520,
+          "valid_records": 2520,
+          "invalid_records": 0,
+          "missing_values_total": 5,
+          "duplicate_records": 0,
+          "geometry_errors": 0,
+          "crs_problems": 0,
+          "flagged_outliers": 0,
+          "warnings": 0,
+          "errors": 0
+        }
       }
     },
     {
@@ -446,13 +464,19 @@
         }
       ],
       "extra": {
-        "extent_overlap_fraction": 1.0,
-        "extent": [
-          139.0017,
-          -21.49772,
-          140.89842,
-          -19.80028
-        ]
+        "restored_summary": {
+          "dataset": "geochemistry",
+          "total_records": 3493,
+          "valid_records": 3493,
+          "invalid_records": 0,
+          "missing_values_total": 9742,
+          "duplicate_records": 0,
+          "geometry_errors": 0,
+          "crs_problems": 0,
+          "flagged_outliers": 161,
+          "warnings": 3,
+          "errors": 0
+        }
       }
     },
     {
@@ -520,13 +544,19 @@
         }
       ],
       "extra": {
-        "extent_overlap_fraction": 1.0,
-        "extent": [
-          139.0004,
-          -21.5,
-          140.89999,
-          -19.80009
-        ]
+        "restored_summary": {
+          "dataset": "gravity_stations",
+          "total_records": 27679,
+          "valid_records": 27679,
+          "invalid_records": 0,
+          "missing_values_total": 27679,
+          "duplicate_records": 0,
+          "geometry_errors": 0,
+          "crs_problems": 0,
+          "flagged_outliers": 889,
+          "warnings": 1,
+          "errors": 0
+        }
       }
     },
     {
@@ -560,36 +590,18 @@
         }
       ],
       "extra": {
-        "raw_raster": {
-          "width": 761,
-          "height": 681,
-          "crs": "GEOGCS[\"unknown\",DATUM[\"unnamed\",SPHEROID[\"Spheroid\",6371229,298.257222101004]],PRIMEM[\"Greenwich\",0],UNIT[\"degree\",0.0174532925199433,AUTHORITY[\"EPSG\",\"9122\"]],AXIS[\"Latitude\",NORTH],AXIS[\"Longitude\",EAST]]",
-          "placeholder_crs": true,
-          "dtype": "float32",
-          "nodata": -99999.0
-        },
-        "raster": {
-          "crs": "EPSG:4283",
-          "width": 761,
-          "height": 681,
-          "bounds": [
-            138.99866590455864,
-            -21.501088899652782,
-            140.90108980455864,
-            -19.79865699965278
-          ],
-          "resolution": [
-            0.002499899999999998,
-            0.0024999000000000006
-          ],
-          "nodata": -99999.0,
-          "dtype": "float32",
-          "valid_cells": 518241,
-          "nodata_fraction": 0.0,
-          "min": -1453.2265625,
-          "max": 13129.9580078125,
-          "mean": 199.99874877929688,
-          "unit": "nT"
+        "restored_summary": {
+          "dataset": "magnetics",
+          "total_records": 518241,
+          "valid_records": 518241,
+          "invalid_records": 0,
+          "missing_values_total": 0,
+          "duplicate_records": 0,
+          "geometry_errors": 0,
+          "crs_problems": 1,
+          "flagged_outliers": 0,
+          "warnings": 1,
+          "errors": 0
         }
       }
     },
@@ -624,36 +636,18 @@
         }
       ],
       "extra": {
-        "raw_raster": {
-          "width": 457,
-          "height": 409,
-          "crs": "GEOGCS[\"unknown\",DATUM[\"unnamed\",SPHEROID[\"Spheroid\",6371229,298.257222101004]],PRIMEM[\"Greenwich\",0],UNIT[\"degree\",0.0174532925199433,AUTHORITY[\"EPSG\",\"9122\"]],AXIS[\"Latitude\",NORTH],AXIS[\"Longitude\",EAST]]",
-          "placeholder_crs": true,
-          "dtype": "float32",
-          "nodata": -999999.0
-        },
-        "raster": {
-          "crs": "EPSG:4283",
-          "width": 457,
-          "height": 409,
-          "bounds": [
-            138.99791666666667,
-            -21.502083333333335,
-            140.90208333333334,
-            -19.79791666666667
-          ],
-          "resolution": [
-            0.004166666666666679,
-            0.004166666666666665
-          ],
-          "nodata": -99999.0,
-          "dtype": "float32",
-          "valid_cells": 186913,
-          "nodata_fraction": 0.0,
-          "min": 36.946632385253906,
-          "max": 607.84619140625,
-          "mean": 296.04107666015625,
-          "unit": "m"
+        "restored_summary": {
+          "dataset": "dem",
+          "total_records": 186913,
+          "valid_records": 186913,
+          "invalid_records": 0,
+          "missing_values_total": 0,
+          "duplicate_records": 0,
+          "geometry_errors": 0,
+          "crs_problems": 1,
+          "flagged_outliers": 0,
+          "warnings": 1,
+          "errors": 0
         }
       }
     },
@@ -690,13 +684,19 @@
         }
       ],
       "extra": {
-        "extent_overlap_fraction": 0.2379,
-        "extent": [
-          137.9951,
-          -22.11393,
-          140.95517,
-          -17.52665
-        ]
+        "restored_summary": {
+          "dataset": "province",
+          "total_records": 4,
+          "valid_records": 4,
+          "invalid_records": 0,
+          "missing_values_total": 0,
+          "duplicate_records": 0,
+          "geometry_errors": 0,
+          "crs_problems": 0,
+          "flagged_outliers": 0,
+          "warnings": 1,
+          "errors": 0
+        }
       }
     },
     {
@@ -732,13 +732,134 @@
         }
       ],
       "extra": {
-        "extent_overlap_fraction": 0.127,
-        "extent": [
-          137.9956,
-          -23.6962,
-          142.6096,
-          -18.1823
-        ]
+        "restored_summary": {
+          "dataset": "local_government_areas",
+          "total_records": 4,
+          "valid_records": 4,
+          "invalid_records": 0,
+          "missing_values_total": 0,
+          "duplicate_records": 0,
+          "geometry_errors": 0,
+          "crs_problems": 0,
+          "flagged_outliers": 0,
+          "warnings": 1,
+          "errors": 0
+        }
+      }
+    },
+    {
+      "dataset": "database",
+      "total_records": 190052,
+      "valid_records": 190052,
+      "invalid_records": 0,
+      "missing_values_total": 0,
+      "duplicate_records": 0,
+      "geometry_errors": 0,
+      "crs_problems": 0,
+      "flagged_outliers": 0,
+      "warnings": 0,
+      "errors": 0,
+      "missing_values": {},
+      "crs_problem_details": [],
+      "warning_messages": [],
+      "error_messages": [],
+      "issues": [],
+      "extra": {
+        "checks": {
+          "geology.rows": {
+            "expected": 44476,
+            "in_database": 44476
+          },
+          "faults.rows": {
+            "expected": 56516,
+            "in_database": 56516
+          },
+          "mineral_occurrences.rows": {
+            "expected": 2520,
+            "in_database": 2520
+          },
+          "geochemistry.rows": {
+            "expected": 3493,
+            "in_database": 3493
+          },
+          "geochemistry.results": {
+            "expected": 23221,
+            "in_database": 23221
+          },
+          "gravity_stations.rows": {
+            "expected": 83037,
+            "in_database": 83037
+          },
+          "magnetics.rows": {
+            "expected": 1,
+            "in_database": 1
+          },
+          "dem.rows": {
+            "expected": 1,
+            "in_database": 1
+          },
+          "province.rows": {
+            "expected": 4,
+            "in_database": 4
+          },
+          "local_government_areas.rows": {
+            "expected": 4,
+            "in_database": 4
+          },
+          "geological_units": {
+            "invalid_geometries": 0,
+            "srids": [
+              4326
+            ],
+            "outside_bbox": 0
+          },
+          "geological_structures": {
+            "invalid_geometries": 0,
+            "srids": [
+              4326
+            ],
+            "outside_bbox": 0
+          },
+          "mineral_occurrences": {
+            "invalid_geometries": 0,
+            "srids": [
+              4326
+            ],
+            "outside_bbox": 0
+          },
+          "geochemical_samples": {
+            "invalid_geometries": 0,
+            "srids": [
+              4326
+            ],
+            "outside_bbox": 0
+          },
+          "geophysical_measurements": {
+            "invalid_geometries": 0,
+            "srids": [
+              4326
+            ],
+            "outside_bbox": 0
+          },
+          "geographic_boundaries": {
+            "invalid_geometries": 0,
+            "srids": [
+              4326
+            ],
+            "outside_bbox": 0
+          },
+          "tables_with_gist_index": [
+            "datasets",
+            "geochemical_samples",
+            "geographic_boundaries",
+            "geological_structures",
+            "geological_units",
+            "geophysical_measurements",
+            "mineral_occurrences",
+            "raster_layers"
+          ],
+          "integrated_samples": 3493
+        }
       }
     }
   ]

@@ -1,5 +1,7 @@
 """Database Explorer: read-only access to PostGIS (no credentials shown)."""
 
+import re
+
 import pandas as pd
 import streamlit as st
 
@@ -21,8 +23,9 @@ if not s.get("ok"):
     st.caption(f"Error: {s.get('error', '').split('@')[-1]}")
     st.stop()
 host = s["url"].split("@")[-1]
-st.caption(f"Connected to `{host}` (credentials hidden) · {str(s.get('postgres', '')).split(',')[0]} · "
-           f"PostGIS {str(s.get('postgis') or 'not installed').split(' ')[1] if s.get('postgis') else 'missing'}")
+_pg = re.search(r'POSTGIS="([^" ]+)', str(s.get("postgis") or ""))
+st.caption(f"Connected to `{host}` (credentials hidden) · {str(s.get('postgres', '')).split(' on ')[0]} · "
+           f"PostGIS {_pg.group(1) if _pg else 'not installed'}")
 st.info("All queries run in a READ ONLY transaction with a 10 s timeout and a row limit.", icon="🔒")
 
 try:

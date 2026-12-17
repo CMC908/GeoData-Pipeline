@@ -1,0 +1,301 @@
+{
+  "run_id": "5d6f58a95a314c899a02bfdcb0465aa8",
+  "pipeline": "master",
+  "region_id": "zambia_copperbelt",
+  "status": "partial",
+  "started_utc": "2026-12-17T11:23:28+00:00",
+  "finished_utc": "2026-12-17T11:24:57+00:00",
+  "error": null,
+  "steps": [
+    {
+      "order": 1,
+      "name": "load_configuration",
+      "status": "succeeded",
+      "attempts": 1,
+      "started_utc": "2026-12-17T11:23:28+00:00",
+      "finished_utc": "2026-12-17T11:23:28+00:00",
+      "duration_s": 0.0029,
+      "cpu_s": 0.0029,
+      "peak_memory_mb": 176.4,
+      "records": 7,
+      "message": null
+    },
+    {
+      "order": 2,
+      "name": "identify_datasets",
+      "status": "succeeded",
+      "attempts": 1,
+      "started_utc": "2026-12-17T11:23:28+00:00",
+      "finished_utc": "2026-12-17T11:23:28+00:00",
+      "duration_s": 0.0007,
+      "cpu_s": 0.0008,
+      "peak_memory_mb": 176.4,
+      "records": 7,
+      "message": null
+    },
+    {
+      "order": 3,
+      "name": "acquire_datasets",
+      "status": "succeeded",
+      "attempts": 1,
+      "started_utc": "2026-12-17T11:23:28+00:00",
+      "finished_utc": "2026-12-17T11:24:54+00:00",
+      "duration_s": 86.1899,
+      "cpu_s": 2.8795,
+      "peak_memory_mb": 382.5,
+      "records": 7,
+      "message": null
+    },
+    {
+      "order": 4,
+      "name": "validate_raw_inputs",
+      "status": "succeeded",
+      "attempts": 1,
+      "started_utc": "2026-12-17T11:24:54+00:00",
+      "finished_utc": "2026-12-17T11:24:55+00:00",
+      "duration_s": 0.3215,
+      "cpu_s": 0.3099,
+      "peak_memory_mb": 344.1,
+      "records": 5072368,
+      "message": null
+    },
+    {
+      "order": 5,
+      "name": "clean_standardise",
+      "status": "succeeded",
+      "attempts": 1,
+      "started_utc": "2026-12-17T11:24:55+00:00",
+      "finished_utc": "2026-12-17T11:24:55+00:00",
+      "duration_s": 0.1485,
+      "cpu_s": 0.1453,
+      "peak_memory_mb": 349.3,
+      "records": 402,
+      "message": null
+    },
+    {
+      "order": 6,
+      "name": "transform_coordinates",
+      "status": "succeeded",
+      "attempts": 1,
+      "started_utc": "2026-12-17T11:24:55+00:00",
+      "finished_utc": "2026-12-17T11:24:56+00:00",
+      "duration_s": 0.8217,
+      "cpu_s": 0.7897,
+      "peak_memory_mb": 504.5,
+      "records": 400,
+      "message": null
+    },
+    {
+      "order": 7,
+      "name": "integrate_datasets",
+      "status": "succeeded",
+      "attempts": 1,
+      "started_utc": "2026-12-17T11:24:56+00:00",
+      "finished_utc": "2026-12-17T11:24:56+00:00",
+      "duration_s": 0.074,
+      "cpu_s": 0.0703,
+      "peak_memory_mb": 504.5,
+      "records": 47,
+      "message": null
+    },
+    {
+      "order": 8,
+      "name": "load_database",
+      "status": "skipped",
+      "attempts": 1,
+      "started_utc": "2026-12-17T11:24:56+00:00",
+      "finished_utc": "2026-12-17T11:24:56+00:00",
+      "duration_s": null,
+      "cpu_s": null,
+      "peak_memory_mb": null,
+      "records": null,
+      "message": "database disabled (--no-db)"
+    },
+    {
+      "order": 9,
+      "name": "validate_database",
+      "status": "skipped",
+      "attempts": 1,
+      "started_utc": "2026-12-17T11:24:56+00:00",
+      "finished_utc": "2026-12-17T11:24:56+00:00",
+      "duration_s": null,
+      "cpu_s": null,
+      "peak_memory_mb": null,
+      "records": null,
+      "message": "database disabled (--no-db)"
+    },
+    {
+      "order": 10,
+      "name": "quality_reports",
+      "status": "succeeded",
+      "attempts": 1,
+      "started_utc": "2026-12-17T11:24:56+00:00",
+      "finished_utc": "2026-12-17T11:24:56+00:00",
+      "duration_s": 0.3945,
+      "cpu_s": 0.3117,
+      "peak_memory_mb": 541.9,
+      "records": 7,
+      "message": null
+    },
+    {
+      "order": 11,
+      "name": "visualisations",
+      "status": "succeeded",
+      "attempts": 1,
+      "started_utc": "2026-12-17T11:24:56+00:00",
+      "finished_utc": "2026-12-17T11:24:57+00:00",
+      "duration_s": 1.2604,
+      "cpu_s": 1.2296,
+      "peak_memory_mb": 1201.4,
+      "records": 5,
+      "message": null
+    },
+    {
+      "order": 12,
+      "name": "record_metrics",
+      "status": "succeeded",
+      "attempts": 1,
+      "started_utc": "2026-12-17T11:24:57+00:00",
+      "finished_utc": "2026-12-17T11:24:57+00:00",
+      "duration_s": 0.0005,
+      "cpu_s": 0.0006,
+      "peak_memory_mb": 435.2,
+      "records": 400,
+      "message": null
+    }
+  ],
+  "config_sha256": "f26e1fc6242bec4a0e07a5ad8bc204676e0b6ddb8a65a03dfd4c32447823401d",
+  "software": {
+    "geodata_pipeline": "1.0.0",
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "pandas": "2.3.3",
+    "geopandas": "1.2.1",
+    "shapely": "2.2.0",
+    "pyproj": "3.8.0",
+    "rasterio": "1.5.2",
+    "pyogrio": "0.13.0",
+    "pandera": "0.37.0",
+    "sqlalchemy": "2.1.10",
+    "geoalchemy2": "0.21.0",
+    "psycopg": "3.3.10",
+    "streamlit": "1.68.0",
+    "gdal": "3.12.2",
+    "proj": "9.8.1"
+  },
+  "metrics": {
+    "datasets": {
+      "geology": {
+        "table": "geological_units",
+        "records": 5,
+        "extra": {},
+        "reused_from_staging": false,
+        "download_cached": true
+      },
+      "mineral_occurrences": {
+        "table": "mineral_occurrences",
+        "records": 47,
+        "extra": {},
+        "reused_from_staging": false,
+        "download_cached": true
+      },
+      "mining_areas": {
+        "table": "geographic_boundaries",
+        "records": 329,
+        "extra": {},
+        "reused_from_staging": false,
+        "download_cached": false
+      },
+      "magnetics": {
+        "table": "raster_layers",
+        "records": 0,
+        "extra": {},
+        "reused_from_staging": false,
+        "download_cached": false
+      },
+      "dem": {
+        "table": "raster_layers",
+        "records": 0,
+        "extra": {},
+        "reused_from_staging": false,
+        "download_cached": false
+      },
+      "provinces": {
+        "table": "geographic_boundaries",
+        "records": 4,
+        "extra": {},
+        "reused_from_staging": false,
+        "download_cached": false
+      },
+      "districts": {
+        "table": "geographic_boundaries",
+        "records": 15,
+        "extra": {},
+        "reused_from_staging": false,
+        "download_cached": false
+      }
+    },
+    "total_records": 400,
+    "downloaded": 5,
+    "round_trip_error_m": 3.4924596548080444e-10,
+    "db_load": null,
+    "integration": {
+      "n_samples": 47,
+      "n_base_records": 47,
+      "joins": {
+        "geology": {
+          "method": "point in polygon",
+          "matched": 47,
+          "unmatched": 0,
+          "multiple_matches": 0,
+          "extent_overlap": 1.0
+        },
+        "mining_areas": {
+          "method": "nearest point within 10000 m",
+          "matched": 42,
+          "unmatched": 5,
+          "median_distance_m": 814.3499999999999
+        },
+        "magnetics": {
+          "method": "raster sample (nearest cell)",
+          "column": "magnetics_nT",
+          "matched": 47,
+          "nodata_or_outside": 0
+        },
+        "dem": {
+          "method": "raster sample (nearest cell)",
+          "column": "dem_m",
+          "matched": 47,
+          "nodata_or_outside": 0
+        }
+      },
+      "base": {
+        "dataset": "mineral_occurrences",
+        "table": "mineral_occurrences",
+        "id_column": "source_site_id"
+      },
+      "sampling_bias": {
+        "grid_cell_km": 10.0,
+        "cells_total": 256,
+        "cells_with_samples": 31,
+        "fraction_cells_empty": 0.879,
+        "share_of_samples_in_busiest_10pct_cells": 0.234
+      },
+      "analyte_columns": []
+    },
+    "quality_reports": {
+      "json": "outputs/reports/zambia_copperbelt/quality/quality_report.json",
+      "csv": "outputs/reports/zambia_copperbelt/quality/quality_summary.csv",
+      "issues_csv": "outputs/reports/zambia_copperbelt/quality/quality_issues.csv",
+      "html": "outputs/reports/zambia_copperbelt/quality/quality_report.html"
+    },
+    "maps": [
+      "outputs/maps/zambia_copperbelt/overview_map.png",
+      "outputs/maps/zambia_copperbelt/raster_magnetics.png",
+      "outputs/maps/zambia_copperbelt/raster_dem.png",
+      "outputs/maps/zambia_copperbelt/dataset_coverage.png",
+      "outputs/maps/zambia_copperbelt/interactive_map.html"
+    ]
+  },
+  "recorded_utc": "2026-12-17T11:24:57+00:00"
+}

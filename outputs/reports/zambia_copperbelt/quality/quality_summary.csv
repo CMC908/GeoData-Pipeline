@@ -1,0 +1,9 @@
+dataset,total_records,valid_records,invalid_records,missing_values_total,duplicate_records,geometry_errors,crs_problems,flagged_outliers,warnings,errors
+geology,5,5,0,0,0,0,0,0,1,0
+mineral_occurrences,47,47,0,0,0,0,0,0,0,0
+mining_areas,329,329,0,582,0,0,1,0,3,0
+magnetics,3168,3168,0,0,0,0,1,0,1,0
+dem,5068800,5068800,0,0,0,0,0,0,0,0
+provinces,4,4,0,0,0,0,0,0,1,0
+districts,15,15,0,0,0,0,0,0,1,0
+database,402,402,0,0,0,0,0,0,0,0

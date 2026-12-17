@@ -36,7 +36,7 @@ def integrate_samples(base: gpd.GeoDataFrame, layers: dict[str, gpd.GeoDataFrame
     icfg = cfg["integration"]
     prj = cfg["region"]["projected_crs"]
     out = base[base_columns + ["geometry"]].copy()
-    coverage: dict[str, Any] = {"n_samples": len(base), "joins": {}}
+    coverage: dict[str, Any] = {"n_samples": len(base), "n_base_records": len(base), "joins": {}}
 
     for key in icfg.get("point_in_polygon", []):
         if key not in layers:
@@ -66,8 +66,10 @@ def integrate_samples(base: gpd.GeoDataFrame, layers: dict[str, gpd.GeoDataFrame
         tgt = layers[key]
         for col, val in (opts.get("where") or {}).items():
             tgt = tgt[tgt[col].astype(str) == str(val)]
-        id_col = "source_site_id" if "source_site_id" in tgt.columns else "station_id"
-        cols = [id_col] + [c for c in ("main_commodity", opts.get("value_column")) if c and c in tgt.columns]
+        id_col = opts.get("id_column") or next(c for c in ("source_site_id", "station_id", "source_feature_id",
+                                                             "name") if c in tgt.columns)
+        cols = [id_col] + [c for c in dict.fromkeys(("main_commodity", "boundary_type", opts.get("value_column")))
+                           if c and c in tgt.columns and c != id_col]
         j = nearest(out, tgt, prj, cols, key, max_distance_m=opts.get("max_distance_m"))
         out = out.join(j)
         d = j[f"{key}_distance_m"]

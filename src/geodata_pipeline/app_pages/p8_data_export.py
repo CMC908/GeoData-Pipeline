@@ -20,7 +20,8 @@ st.caption("Exports are the cleaned, standardised data in EPSG:4326. Attribution
            + " ".join(str(c.get("attribution", "")).split()))
 
 vector_keys = [k for k, d in c["datasets"].items() if d["target_table"] != "raster_layers"]
-choice = st.selectbox("Dataset", ["integrated_samples"] + vector_keys)
+choice = st.selectbox("Dataset", ["integrated_samples"] + vector_keys,
+                      format_func=lambda k: f"integrated table ({dc.base_label()})" if k == "integrated_samples" else k)
 fmt = st.radio("Format", ["CSV", "GeoJSON", "GeoPackage"], horizontal=True)
 g = dc.integrated() if choice == "integrated_samples" else dc.staged(choice)
 if g is None:

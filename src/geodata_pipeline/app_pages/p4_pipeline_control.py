@@ -1,5 +1,6 @@
 """Pipeline Control Center: run, resume and monitor the pipeline."""
 
+import io
 import subprocess
 import sys
 
@@ -75,7 +76,7 @@ st.subheader("Recent log entries")
 log = dc.paths()["logs"] / "pipeline.jsonl"
 if log.exists():
     tail = log.read_text(encoding="utf-8").splitlines()[-200:]
-    rows = pd.read_json("\n".join(tail), lines=True) if tail else pd.DataFrame()
+    rows = pd.read_json(io.StringIO("\n".join(tail)), lines=True) if tail else pd.DataFrame()
     level = st.multiselect("Levels", ["INFO", "WARNING", "ERROR"], default=["WARNING", "ERROR"])
     if not rows.empty:
         st.dataframe(rows[rows["level"].isin(level)].iloc[::-1], hide_index=True, width="stretch")

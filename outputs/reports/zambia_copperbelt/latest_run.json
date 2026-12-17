@@ -1,0 +1,354 @@
+{
+  "run_id": "29d3b058cc944149a3c5fed06a959b25",
+  "pipeline": "master",
+  "region_id": "zambia_copperbelt",
+  "status": "succeeded",
+  "started_utc": "2026-12-17T11:27:20+00:00",
+  "finished_utc": "2026-12-17T11:27:23+00:00",
+  "error": null,
+  "steps": [
+    {
+      "order": 1,
+      "name": "load_configuration",
+      "status": "succeeded",
+      "attempts": 1,
+      "started_utc": "2026-12-17T11:27:20+00:00",
+      "finished_utc": "2026-12-17T11:27:20+00:00",
+      "duration_s": 0.0029,
+      "cpu_s": 0.0029,
+      "peak_memory_mb": 176.7,
+      "records": 7,
+      "message": null
+    },
+    {
+      "order": 2,
+      "name": "identify_datasets",
+      "status": "succeeded",
+      "attempts": 1,
+      "started_utc": "2026-12-17T11:27:20+00:00",
+      "finished_utc": "2026-12-17T11:27:20+00:00",
+      "duration_s": 0.0007,
+      "cpu_s": 0.0008,
+      "peak_memory_mb": 176.7,
+      "records": 7,
+      "message": null
+    },
+    {
+      "order": 3,
+      "name": "acquire_datasets",
+      "status": "succeeded",
+      "attempts": 1,
+      "started_utc": "2026-12-17T11:27:20+00:00",
+      "finished_utc": "2026-12-17T11:27:20+00:00",
+      "duration_s": 0.0115,
+      "cpu_s": 0.0115,
+      "peak_memory_mb": 177.7,
+      "records": 7,
+      "message": null
+    },
+    {
+      "order": 4,
+      "name": "validate_raw_inputs",
+      "status": "succeeded",
+      "attempts": 1,
+      "started_utc": "2026-12-17T11:27:20+00:00",
+      "finished_utc": "2026-12-17T11:27:21+00:00",
+      "duration_s": 0.0899,
+      "cpu_s": 0.0932,
+      "peak_memory_mb": 218.4,
+      "records": 0,
+      "message": null
+    },
+    {
+      "order": 5,
+      "name": "clean_standardise",
+      "status": "succeeded",
+      "attempts": 1,
+      "started_utc": "2026-12-17T11:27:21+00:00",
+      "finished_utc": "2026-12-17T11:27:21+00:00",
+      "duration_s": 0.0001,
+      "cpu_s": 0.0001,
+      "peak_memory_mb": 218.4,
+      "records": 0,
+      "message": null
+    },
+    {
+      "order": 6,
+      "name": "transform_coordinates",
+      "status": "succeeded",
+      "attempts": 1,
+      "started_utc": "2026-12-17T11:27:21+00:00",
+      "finished_utc": "2026-12-17T11:27:21+00:00",
+      "duration_s": 0.0013,
+      "cpu_s": 0.0013,
+      "peak_memory_mb": 219.3,
+      "records": 400,
+      "message": null
+    },
+    {
+      "order": 7,
+      "name": "integrate_datasets",
+      "status": "succeeded",
+      "attempts": 1,
+      "started_utc": "2026-12-17T11:27:21+00:00",
+      "finished_utc": "2026-12-17T11:27:21+00:00",
+      "duration_s": 0.0819,
+      "cpu_s": 0.0819,
+      "peak_memory_mb": 282.1,
+      "records": 47,
+      "message": null
+    },
+    {
+      "order": 8,
+      "name": "load_database",
+      "status": "succeeded",
+      "attempts": 1,
+      "started_utc": "2026-12-17T11:27:21+00:00",
+      "finished_utc": "2026-12-17T11:27:21+00:00",
+      "duration_s": 0.6261,
+      "cpu_s": 0.1742,
+      "peak_memory_mb": 312.5,
+      "records": 402,
+      "message": null
+    },
+    {
+      "order": 9,
+      "name": "validate_database",
+      "status": "succeeded",
+      "attempts": 1,
+      "started_utc": "2026-12-17T11:27:21+00:00",
+      "finished_utc": "2026-12-17T11:27:21+00:00",
+      "duration_s": 0.1757,
+      "cpu_s": 0.0162,
+      "peak_memory_mb": 312.7,
+      "records": 402,
+      "message": null
+    },
+    {
+      "order": 10,
+      "name": "quality_reports",
+      "status": "succeeded",
+      "attempts": 1,
+      "started_utc": "2026-12-17T11:27:21+00:00",
+      "finished_utc": "2026-12-17T11:27:22+00:00",
+      "duration_s": 0.3441,
+      "cpu_s": 0.334,
+      "peak_memory_mb": 356.0,
+      "records": 8,
+      "message": null
+    },
+    {
+      "order": 11,
+      "name": "visualisations",
+      "status": "succeeded",
+      "attempts": 1,
+      "started_utc": "2026-12-17T11:27:22+00:00",
+      "finished_utc": "2026-12-17T11:27:23+00:00",
+      "duration_s": 1.4812,
+      "cpu_s": 1.451,
+      "peak_memory_mb": 995.0,
+      "records": 5,
+      "message": null
+    },
+    {
+      "order": 12,
+      "name": "record_metrics",
+      "status": "succeeded",
+      "attempts": 1,
+      "started_utc": "2026-12-17T11:27:23+00:00",
+      "finished_utc": "2026-12-17T11:27:23+00:00",
+      "duration_s": 0.0006,
+      "cpu_s": 0.0006,
+      "peak_memory_mb": 424.1,
+      "records": 400,
+      "message": null
+    }
+  ],
+  "config_sha256": "86586864c3ff1b5be2c349d1c482c1509a50fda5124d8dadf919e8c984a8323f",
+  "software": {
+    "geodata_pipeline": "1.0.0",
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "pandas": "2.3.3",
+    "geopandas": "1.2.1",
+    "shapely": "2.2.0",
+    "pyproj": "3.8.0",
+    "rasterio": "1.5.2",
+    "pyogrio": "0.13.0",
+    "pandera": "0.37.0",
+    "sqlalchemy": "2.1.10",
+    "geoalchemy2": "0.21.0",
+    "psycopg": "3.3.10",
+    "streamlit": "1.68.0",
+    "gdal": "3.12.2",
+    "proj": "9.8.1"
+  },
+  "metrics": {
+    "datasets": {
+      "geology": {
+        "table": "geological_units",
+        "records": 5,
+        "extra": {},
+        "reused_from_staging": true,
+        "download_cached": true
+      },
+      "mineral_occurrences": {
+        "table": "mineral_occurrences",
+        "records": 47,
+        "extra": {},
+        "reused_from_staging": true,
+        "download_cached": true
+      },
+      "mining_areas": {
+        "table": "geographic_boundaries",
+        "records": 329,
+        "extra": {},
+        "reused_from_staging": true,
+        "download_cached": true
+      },
+      "magnetics": {
+        "table": "raster_layers",
+        "records": 0,
+        "extra": {},
+        "reused_from_staging": true,
+        "download_cached": true
+      },
+      "dem": {
+        "table": "raster_layers",
+        "records": 0,
+        "extra": {},
+        "reused_from_staging": true,
+        "download_cached": true
+      },
+      "provinces": {
+        "table": "geographic_boundaries",
+        "records": 4,
+        "extra": {},
+        "reused_from_staging": true,
+        "download_cached": true
+      },
+      "districts": {
+        "table": "geographic_boundaries",
+        "records": 15,
+        "extra": {},
+        "reused_from_staging": true,
+        "download_cached": true
+      }
+    },
+    "total_records": 400,
+    "downloaded": 0,
+    "round_trip_error_m": 3.4924596548080444e-10,
+    "db_load": {
+      "migrations_applied": [],
+      "datasets": [
+        {
+          "key": "geology",
+          "status": "loaded",
+          "rows": 5,
+          "dataset_id": 43
+        },
+        {
+          "key": "mineral_occurrences",
+          "status": "loaded",
+          "rows": 47,
+          "dataset_id": 44
+        },
+        {
+          "key": "mining_areas",
+          "status": "loaded",
+          "rows": 329,
+          "dataset_id": 45
+        },
+        {
+          "key": "magnetics",
+          "status": "loaded",
+          "rows": 1,
+          "dataset_id": 46
+        },
+        {
+          "key": "dem",
+          "status": "loaded",
+          "rows": 1,
+          "dataset_id": 47
+        },
+        {
+          "key": "provinces",
+          "status": "loaded",
+          "rows": 4,
+          "dataset_id": 48
+        },
+        {
+          "key": "districts",
+          "status": "loaded",
+          "rows": 15,
+          "dataset_id": 49
+        }
+      ],
+      "integrated_rows": 0,
+      "analyzed_tables": [
+        "geographic_boundaries",
+        "geological_units",
+        "mineral_occurrences",
+        "raster_layers"
+      ]
+    },
+    "integration": {
+      "n_samples": 47,
+      "n_base_records": 47,
+      "joins": {
+        "geology": {
+          "method": "point in polygon",
+          "matched": 47,
+          "unmatched": 0,
+          "multiple_matches": 0,
+          "extent_overlap": 1.0
+        },
+        "mining_areas": {
+          "method": "nearest point within 10000 m",
+          "matched": 42,
+          "unmatched": 5,
+          "median_distance_m": 814.3499999999999
+        },
+        "magnetics": {
+          "method": "raster sample (nearest cell)",
+          "column": "magnetics_nT",
+          "matched": 47,
+          "nodata_or_outside": 0
+        },
+        "dem": {
+          "method": "raster sample (nearest cell)",
+          "column": "dem_m",
+          "matched": 47,
+          "nodata_or_outside": 0
+        }
+      },
+      "base": {
+        "dataset": "mineral_occurrences",
+        "table": "mineral_occurrences",
+        "id_column": "source_site_id"
+      },
+      "sampling_bias": {
+        "grid_cell_km": 10.0,
+        "cells_total": 256,
+        "cells_with_samples": 31,
+        "fraction_cells_empty": 0.879,
+        "share_of_samples_in_busiest_10pct_cells": 0.234
+      },
+      "analyte_columns": []
+    },
+    "quality_reports": {
+      "json": "outputs/reports/zambia_copperbelt/quality/quality_report.json",
+      "csv": "outputs/reports/zambia_copperbelt/quality/quality_summary.csv",
+      "issues_csv": "outputs/reports/zambia_copperbelt/quality/quality_issues.csv",
+      "html": "outputs/reports/zambia_copperbelt/quality/quality_report.html"
+    },
+    "maps": [
+      "outputs/maps/zambia_copperbelt/overview_map.png",
+      "outputs/maps/zambia_copperbelt/raster_magnetics.png",
+      "outputs/maps/zambia_copperbelt/raster_dem.png",
+      "outputs/maps/zambia_copperbelt/dataset_coverage.png",
+      "outputs/maps/zambia_copperbelt/interactive_map.html"
+    ]
+  },
+  "recorded_utc": "2026-12-17T11:27:23+00:00"
+}

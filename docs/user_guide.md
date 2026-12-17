@@ -15,7 +15,7 @@
 
 | Option | Effect |
 |---|---|
-| `--region australia` | region configuration (`config/<name>.yaml`; `zambia` = template) |
+| `--region australia` | region configuration (`config/<name>.yaml`: `australia`, `zambia` = Copperbelt open data, `zambia_template` = national-data template) |
 | `--pipeline geological\|geochemical\|geophysical` | restrict to one domain (DB, reports and maps still run for it) |
 | `--datasets geology faults` | restrict to datasets |
 | `--steps validate_raw_inputs quality_reports` | run only selected steps (others are recorded as skipped) |
@@ -53,7 +53,7 @@ not reloaded.
 | Database Explorer | read-only: table sizes, six named spatial queries with parameters, custom `SELECT` |
 | Performance Analytics | benchmark charts and report, run-time history, memory per step |
 | Data Export | integrated samples or any dataset as CSV / GeoJSON / GeoPackage; reports, lineage, config |
-| Zambia Adaptation | implemented vs proposed; template datasets and whether their files are present |
+| Zambia Adaptation | the open-data Copperbelt run, its limitations, and the national-data template |
 
 ## Adding a dataset
 

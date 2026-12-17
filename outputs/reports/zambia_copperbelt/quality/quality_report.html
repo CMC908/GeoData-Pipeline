@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Data quality report - Copperbelt Province, Zambia (open global/continental data)</title>
+<style>
+body{font-family:system-ui,-apple-system,Segoe UI,sans-serif;margin:2rem;color:#1f2933;max-width:1100px}
+h1{font-size:1.5rem} h2{font-size:1.15rem;margin-top:2rem;border-bottom:1px solid #d9e2ec;padding-bottom:.3rem}
+table{border-collapse:collapse;width:100%;font-size:.88rem;margin:.5rem 0}
+th,td{border:1px solid #d9e2ec;padding:.35rem .5rem;text-align:left;vertical-align:top}
+th{background:#f0f4f8} td.n{text-align:right;font-variant-numeric:tabular-nums}
+.error{color:#b42318;font-weight:600}.warning{color:#b54708}.info{color:#475467}
+.note{background:#f0f4f8;padding:.6rem .8rem;border-left:3px solid #627d98;font-size:.9rem}
+</style></head><body>
+<h1>Data quality report - Copperbelt Province, Zambia (open global/continental data)</h1>
+<p>Generated 2026-12-17T11:27:21+00:00 · run 29d3b058cc944149a3c5fed06a959b25</p>
+<p class="note">Records are never deleted by validation. Outliers are <b>flagged for review</b>: geochemical
+anomalies can be scientifically important. "Invalid" records fail a required-field, coordinate or geometry check.</p>
+<h2>Summary</h2>
+<table><tr><th>Dataset</th><th>Total</th><th>Valid</th><th>Invalid</th><th>Missing values</th><th>Duplicates</th>
+<th>Geometry errors</th><th>CRS problems</th><th>Flagged outliers</th><th>Warnings</th></tr>
+<tr><td>geology</td><td class="n">5</td>
+<td class="n">5</td><td class="n">0</td>
+<td class="n">0</td><td class="n">0</td>
+<td class="n">0</td><td class="n">0</td>
+<td class="n">0</td><td class="n">1</td></tr><tr><td>mineral_occurrences</td><td class="n">47</td>
+<td class="n">47</td><td class="n">0</td>
+<td class="n">0</td><td class="n">0</td>
+<td class="n">0</td><td class="n">0</td>
+<td class="n">0</td><td class="n">0</td></tr><tr><td>mining_areas</td><td class="n">329</td>
+<td class="n">329</td><td class="n">0</td>
+<td class="n">582</td><td class="n">0</td>
+<td class="n">0</td><td class="n">1</td>
+<td class="n">0</td><td class="n">3</td></tr><tr><td>magnetics</td><td class="n">3168</td>
+<td class="n">3168</td><td class="n">0</td>
+<td class="n">0</td><td class="n">0</td>
+<td class="n">0</td><td class="n">1</td>
+<td class="n">0</td><td class="n">1</td></tr><tr><td>dem</td><td class="n">5068800</td>
+<td class="n">5068800</td><td class="n">0</td>
+<td class="n">0</td><td class="n">0</td>
+<td class="n">0</td><td class="n">0</td>
+<td class="n">0</td><td class="n">0</td></tr><tr><td>provinces</td><td class="n">4</td>
+<td class="n">4</td><td class="n">0</td>
+<td class="n">0</td><td class="n">0</td>
+<td class="n">0</td><td class="n">0</td>
+<td class="n">0</td><td class="n">1</td></tr><tr><td>districts</td><td class="n">15</td>
+<td class="n">15</td><td class="n">0</td>
+<td class="n">0</td><td class="n">0</td>
+<td class="n">0</td><td class="n">0</td>
+<td class="n">0</td><td class="n">1</td></tr><tr><td>database</td><td class="n">402</td>
+<td class="n">402</td><td class="n">0</td>
+<td class="n">0</td><td class="n">0</td>
+<td class="n">0</td><td class="n">0</td>
+<td class="n">0</td><td class="n">0</td></tr>
+</table>
+
+<h2>geology</h2>
+
+<table><tr><th>Check</th><th>Severity</th><th>Column</th><th>Count</th><th>Message</th><th>Examples</th></tr>
+<tr><td>extent</td><td class="warning">warning</td>
+<td></td><td class="n">5</td><td>only 0% of the dataset extent overlaps the study area</td>
+<td></td></tr>
+</table>
+<details><summary>Missing values per field</summary><table><tr><th>Field</th><th>Missing</th></tr>
+<tr><td>source_feature_id</td><td class="n">0</td></tr><tr><td>map_symbol</td><td class="n">0</td></tr><tr><td>unit_name</td><td class="n">0</td></tr><tr><td>age</td><td class="n">0</td></tr><tr><td>rock_type</td><td class="n">0</td></tr>
+</table></details>
+
+<h2>mineral_occurrences</h2>
+
+<table><tr><th>Check</th><th>Severity</th><th>Column</th><th>Count</th><th>Message</th><th>Examples</th></tr>
+<tr><td colspan="6">No issues found.</td></tr>
+</table>
+<details><summary>Missing values per field</summary><table><tr><th>Field</th><th>Missing</th></tr>
+<tr><td>source_site_id</td><td class="n">0</td></tr><tr><td>name</td><td class="n">0</td></tr><tr><td>mine_status</td><td class="n">0</td></tr><tr><td>commodities</td><td class="n">0</td></tr><tr><td>main_commodity</td><td class="n">0</td></tr>
+</table></details>
+
+<h2>mining_areas</h2>
+<p class="warning">CRS: CRS is EPSG:32735, expected EPSG:4326</p>
+<table><tr><th>Check</th><th>Severity</th><th>Column</th><th>Count</th><th>Message</th><th>Examples</th></tr>
+<tr><td>missing_values</td><td class="warning">warning</td>
+<td>commodities_zambia</td><td class="n">290</td><td>&#39;commodities_zambia&#39; is missing in 88% of records</td>
+<td></td></tr><tr><td>missing_values</td><td class="warning">warning</td>
+<td>commodities_drc</td><td class="n">292</td><td>&#39;commodities_drc&#39; is missing in 89% of records</td>
+<td></td></tr><tr><td>crs</td><td class="warning">warning</td>
+<td></td><td class="n">329</td><td>CRS is EPSG:32735, expected EPSG:4326</td>
+<td></td></tr>
+</table>
+<details><summary>Missing values per field</summary><table><tr><th>Field</th><th>Missing</th></tr>
+<tr><td>boundary_type</td><td class="n">0</td></tr><tr><td>commodities_zambia</td><td class="n">290</td></tr><tr><td>commodities_drc</td><td class="n">292</td></tr><tr><td>imagery_date</td><td class="n">0</td></tr><tr><td>name</td><td class="n">0</td></tr>
+</table></details>
+
+<h2>magnetics</h2>
+<p class="warning">CRS: raster file has no usable CRS (no CRS in the file); the provider&#39;s documented CRS EPSG:4326 is assigned</p>
+<table><tr><th>Check</th><th>Severity</th><th>Column</th><th>Count</th><th>Message</th><th>Examples</th></tr>
+<tr><td>crs</td><td class="warning">warning</td>
+<td></td><td class="n">1</td><td>raster file has no usable CRS (no CRS in the file); the provider&#39;s documented CRS EPSG:4326 is assigned</td>
+<td></td></tr>
+</table>
+<details><summary>Missing values per field</summary><table><tr><th>Field</th><th>Missing</th></tr>
+
+</table></details>
+
+<h2>dem</h2>
+
+<table><tr><th>Check</th><th>Severity</th><th>Column</th><th>Count</th><th>Message</th><th>Examples</th></tr>
+<tr><td>raster_nodata</td><td class="info">info</td>
+<td></td><td class="n">4559</td><td>0.1% of cells are nodata</td>
+<td></td></tr>
+</table>
+<details><summary>Missing values per field</summary><table><tr><th>Field</th><th>Missing</th></tr>
+
+</table></details>
+
+<h2>provinces</h2>
+
+<table><tr><th>Check</th><th>Severity</th><th>Column</th><th>Count</th><th>Message</th><th>Examples</th></tr>
+<tr><td>extent</td><td class="warning">warning</td>
+<td></td><td class="n">4</td><td>only 5% of the dataset extent overlaps the study area</td>
+<td></td></tr>
+</table>
+<details><summary>Missing values per field</summary><table><tr><th>Field</th><th>Missing</th></tr>
+<tr><td>name</td><td class="n">0</td></tr><tr><td>boundary_type</td><td class="n">0</td></tr><tr><td>shape_id</td><td class="n">0</td></tr>
+</table></details>
+
+<h2>districts</h2>
+
+<table><tr><th>Check</th><th>Severity</th><th>Column</th><th>Count</th><th>Message</th><th>Examples</th></tr>
+<tr><td>extent</td><td class="warning">warning</td>
+<td></td><td class="n">15</td><td>only 21% of the dataset extent overlaps the study area</td>
+<td></td></tr>
+</table>
+<details><summary>Missing values per field</summary><table><tr><th>Field</th><th>Missing</th></tr>
+<tr><td>name</td><td class="n">0</td></tr><tr><td>boundary_type</td><td class="n">0</td></tr><tr><td>shape_id</td><td class="n">0</td></tr>
+</table></details>
+
+<h2>database</h2>
+
+<table><tr><th>Check</th><th>Severity</th><th>Column</th><th>Count</th><th>Message</th><th>Examples</th></tr>
+<tr><td colspan="6">No issues found.</td></tr>
+</table>
+<details><summary>Missing values per field</summary><table><tr><th>Field</th><th>Missing</th></tr>
+
+</table></details>
+
+</body></html>

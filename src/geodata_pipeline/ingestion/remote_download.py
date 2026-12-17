@@ -161,7 +161,10 @@ class Downloader:
         step = self.s.arcgis_page_size
         for i in range(0, len(oids), step):
             chunk = oids[i:i + step]
-            params = {"where": f"{oid_field} >= {chunk[0]} AND {oid_field} <= {chunk[-1]} AND ({where})",
+            page_where = f"{oid_field} >= {chunk[0]} AND {oid_field} <= {chunk[-1]}"
+            if where.strip() not in ("", "1=1"):  # some firewalls reject a literal "AND (1=1)"
+                page_where += f" AND ({where})"
+            params = {"where": page_where,
                       "geometry": geom["geometry"], "geometryType": geom["geometryType"], "inSR": in_sr,
                       "spatialRel": geom["spatialRel"], "outFields": "*", "outSR": out_sr, "f": "geojson"}
             if max_allowable_offset:

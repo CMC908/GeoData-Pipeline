@@ -1,0 +1,9 @@
+dataset,check,severity,count,message,column,examples
+geology,extent,warning,5,only 0% of the dataset extent overlaps the study area,,
+mining_areas,missing_values,warning,290,'commodities_zambia' is missing in 88% of records,commodities_zambia,
+mining_areas,missing_values,warning,292,'commodities_drc' is missing in 89% of records,commodities_drc,
+mining_areas,crs,warning,329,"CRS is EPSG:32735, expected EPSG:4326",,
+magnetics,crs,warning,1,raster file has no usable CRS (no CRS in the file); the provider's documented CRS EPSG:4326 is assigned,,
+dem,raster_nodata,info,4559,0.1% of cells are nodata,,
+provinces,extent,warning,4,only 5% of the dataset extent overlaps the study area,,
+districts,extent,warning,15,only 21% of the dataset extent overlaps the study area,,

@@ -76,10 +76,12 @@ def main(argv: list[str] | None = None) -> int:
 
     integ = prc / "integrated_samples.csv"
     if check(integ.exists(), "integrated_samples.csv exists"):
-        i = pd.read_csv(integ, low_memory=False)
-        s = gpd.read_parquet(stg / "geochemistry.parquet")
-        check(set(i["sample_id"]) == set(s["sample_id"]) and i["sample_id"].is_unique,
-              f"integrated samples preserve all {len(s):,} sample ids exactly once")
+        base = cfg["integration"]["base"]
+        id_col = cfg["integration"].get("base_id_column", "sample_id")
+        i = pd.read_csv(integ, low_memory=False, dtype={id_col: str})
+        s = gpd.read_parquet(stg / f"{base}.parquet")
+        check(set(i[id_col]) == set(s[id_col].astype(str)) and i[id_col].is_unique,
+              f"integrated table preserves all {len(s):,} {base} ids ({id_col}) exactly once")
 
     if not a.no_db:
         from sqlalchemy import text

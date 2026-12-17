@@ -49,7 +49,7 @@ Bugs found only by the real database, now fixed:
 
 ## Not done / limitations
 
-- Zambia: template and documentation only. **No Zambian data was acquired or processed.** The candidate sources are unverified.
+- Zambia: the Copperbelt runs end to end on open data (7 datasets, 65/65 output checks, loaded to PostGIS). The data are limited: no open geochemistry, faults or gravity; geology is 1:5M and age-only; MRDS has 47 sites with approximate positions; magnetics are about 3.6 km cells. National Geological Survey Department data were not obtained. Details: `docs/zambia_adaptation.md`.
 - Rasters come from GA national grids subset by THREDDS at about 90 m resolution (DEM: the Gravmap 2019 support grid, not a high-resolution DEM).
 - Geochemical samples are clustered (38 % of 10 km cells are empty), so statistics are not area-representative.
 - Memory figures cover a single region of about 240 k records. Larger regions have not been tested.

@@ -70,6 +70,7 @@ datasets:
 
   geochemistry:
     title: Inorganic geochemistry - ore elements (GA GEOCHEM database)
+    map_label: Geochemical samples
     data_type: geochemical
     kind: wfs
     url: https://services.ga.gov.au/gis/inorganic-geochemistry/wfs
@@ -153,6 +154,7 @@ datasets:
 
   province:
     title: Structural framework - Mount Isa Province outline
+    map_label: Geological province
     data_type: geographic
     kind: arcgis_feature
     url: https://spatial-gis.information.qld.gov.au/arcgis/rest/services/GeoscientificInformation/StructuralFramework/MapServer/103
@@ -167,6 +169,7 @@ datasets:
 
   local_government_areas:
     title: Local government area boundaries
+    map_label: Local government area
     data_type: geographic
     kind: arcgis_feature
     url: https://spatial-gis.information.qld.gov.au/arcgis/rest/services/Boundaries/AdminBoundariesFramework/MapServer/11

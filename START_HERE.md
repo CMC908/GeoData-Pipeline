@@ -38,7 +38,7 @@ run_windows.bat dashboard
 | Know the data and licences | `docs/datasets/dataset_catalog.md` |
 | Query the database | `sql/example_queries.sql`, `notebooks/03_database_analysis.ipynb` |
 | Check performance | `outputs/benchmarks/performance_report.md` |
-| Adapt to Zambia / another region | `docs/zambia_adaptation.md`, `config/zambia_template.yaml` |
+| Zambia (open data, limitations) / another region | `docs/zambia_adaptation.md`, `config/zambia.yaml`, `config/zambia_template.yaml` |
 | Fix a problem | `docs/troubleshooting.md` |
 | Know what was and was not tested | `COMPLETION_REPORT.md` |
 

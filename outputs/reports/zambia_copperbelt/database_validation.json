@@ -1,0 +1,104 @@
+{
+  "run_id": "29d3b058cc944149a3c5fed06a959b25",
+  "dataset": "database",
+  "total_records": 402,
+  "valid_records": 402,
+  "invalid_records": 0,
+  "missing_values_total": 0,
+  "duplicate_records": 0,
+  "geometry_errors": 0,
+  "crs_problems": 0,
+  "flagged_outliers": 0,
+  "warnings": 0,
+  "errors": 0,
+  "missing_values": {},
+  "crs_problem_details": [],
+  "warning_messages": [],
+  "error_messages": [],
+  "issues": [],
+  "extra": {
+    "checks": {
+      "geology.rows": {
+        "expected": 5,
+        "in_database": 5
+      },
+      "mineral_occurrences.rows": {
+        "expected": 47,
+        "in_database": 47
+      },
+      "mining_areas.rows": {
+        "expected": 329,
+        "in_database": 329
+      },
+      "magnetics.rows": {
+        "expected": 1,
+        "in_database": 1
+      },
+      "dem.rows": {
+        "expected": 1,
+        "in_database": 1
+      },
+      "provinces.rows": {
+        "expected": 4,
+        "in_database": 4
+      },
+      "districts.rows": {
+        "expected": 15,
+        "in_database": 15
+      },
+      "geological_units": {
+        "invalid_geometries": 0,
+        "srids": [
+          4326
+        ],
+        "outside_bbox": 0
+      },
+      "geological_structures": {
+        "invalid_geometries": 0,
+        "srids": [
+          4326
+        ],
+        "outside_bbox": 0
+      },
+      "mineral_occurrences": {
+        "invalid_geometries": 0,
+        "srids": [
+          4326
+        ],
+        "outside_bbox": 0
+      },
+      "geochemical_samples": {
+        "invalid_geometries": 0,
+        "srids": [
+          4326
+        ],
+        "outside_bbox": 0
+      },
+      "geophysical_measurements": {
+        "invalid_geometries": 0,
+        "srids": [
+          4326
+        ],
+        "outside_bbox": 0
+      },
+      "geographic_boundaries": {
+        "invalid_geometries": 0,
+        "srids": [
+          4326
+        ],
+        "outside_bbox": 0
+      },
+      "tables_with_gist_index": [
+        "datasets",
+        "geochemical_samples",
+        "geographic_boundaries",
+        "geological_structures",
+        "geological_units",
+        "geophysical_measurements",
+        "mineral_occurrences",
+        "raster_layers"
+      ],
+      "integrated_samples": 0
+    }
+  }
+}

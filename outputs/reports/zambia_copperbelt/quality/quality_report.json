@@ -1,0 +1,453 @@
+{
+  "title": "Copperbelt Province, Zambia (open global/continental data)",
+  "generated_utc": "2026-12-17T11:27:21+00:00",
+  "run_id": "29d3b058cc944149a3c5fed06a959b25",
+  "datasets": [
+    {
+      "dataset": "geology",
+      "total_records": 5,
+      "valid_records": 5,
+      "invalid_records": 0,
+      "missing_values_total": 0,
+      "duplicate_records": 0,
+      "geometry_errors": 0,
+      "crs_problems": 0,
+      "flagged_outliers": 0,
+      "warnings": 1,
+      "errors": 0,
+      "missing_values": {
+        "source_feature_id": 0,
+        "map_symbol": 0,
+        "unit_name": 0,
+        "age": 0,
+        "rock_type": 0
+      },
+      "crs_problem_details": [],
+      "warning_messages": [
+        "extent: only 0% of the dataset extent overlaps the study area"
+      ],
+      "error_messages": [],
+      "issues": [
+        {
+          "check": "extent",
+          "severity": "warning",
+          "count": 5,
+          "message": "only 0% of the dataset extent overlaps the study area",
+          "column": null,
+          "examples": []
+        }
+      ],
+      "extra": {
+        "restored_summary": {
+          "dataset": "geology",
+          "total_records": 5,
+          "valid_records": 5,
+          "invalid_records": 0,
+          "missing_values_total": 0,
+          "duplicate_records": 0,
+          "geometry_errors": 0,
+          "crs_problems": 0,
+          "flagged_outliers": 0,
+          "warnings": 1,
+          "errors": 0
+        }
+      }
+    },
+    {
+      "dataset": "mineral_occurrences",
+      "total_records": 47,
+      "valid_records": 47,
+      "invalid_records": 0,
+      "missing_values_total": 0,
+      "duplicate_records": 0,
+      "geometry_errors": 0,
+      "crs_problems": 0,
+      "flagged_outliers": 0,
+      "warnings": 0,
+      "errors": 0,
+      "missing_values": {
+        "source_site_id": 0,
+        "name": 0,
+        "mine_status": 0,
+        "commodities": 0,
+        "main_commodity": 0
+      },
+      "crs_problem_details": [],
+      "warning_messages": [],
+      "error_messages": [],
+      "issues": [],
+      "extra": {
+        "restored_summary": {
+          "dataset": "mineral_occurrences",
+          "total_records": 47,
+          "valid_records": 47,
+          "invalid_records": 0,
+          "missing_values_total": 0,
+          "duplicate_records": 0,
+          "geometry_errors": 0,
+          "crs_problems": 0,
+          "flagged_outliers": 0,
+          "warnings": 0,
+          "errors": 0
+        }
+      }
+    },
+    {
+      "dataset": "mining_areas",
+      "total_records": 329,
+      "valid_records": 329,
+      "invalid_records": 0,
+      "missing_values_total": 582,
+      "duplicate_records": 0,
+      "geometry_errors": 0,
+      "crs_problems": 1,
+      "flagged_outliers": 0,
+      "warnings": 3,
+      "errors": 0,
+      "missing_values": {
+        "boundary_type": 0,
+        "commodities_zambia": 290,
+        "commodities_drc": 292,
+        "imagery_date": 0,
+        "name": 0
+      },
+      "crs_problem_details": [
+        "CRS is EPSG:32735, expected EPSG:4326"
+      ],
+      "warning_messages": [
+        "missing_values: 'commodities_zambia' is missing in 88% of records",
+        "missing_values: 'commodities_drc' is missing in 89% of records",
+        "crs: CRS is EPSG:32735, expected EPSG:4326"
+      ],
+      "error_messages": [],
+      "issues": [
+        {
+          "check": "missing_values",
+          "severity": "warning",
+          "count": 290,
+          "message": "'commodities_zambia' is missing in 88% of records",
+          "column": "commodities_zambia",
+          "examples": []
+        },
+        {
+          "check": "missing_values",
+          "severity": "warning",
+          "count": 292,
+          "message": "'commodities_drc' is missing in 89% of records",
+          "column": "commodities_drc",
+          "examples": []
+        },
+        {
+          "check": "crs",
+          "severity": "warning",
+          "count": 329,
+          "message": "CRS is EPSG:32735, expected EPSG:4326",
+          "column": null,
+          "examples": []
+        }
+      ],
+      "extra": {
+        "restored_summary": {
+          "dataset": "mining_areas",
+          "total_records": 329,
+          "valid_records": 329,
+          "invalid_records": 0,
+          "missing_values_total": 582,
+          "duplicate_records": 0,
+          "geometry_errors": 0,
+          "crs_problems": 1,
+          "flagged_outliers": 0,
+          "warnings": 3,
+          "errors": 0
+        }
+      }
+    },
+    {
+      "dataset": "magnetics",
+      "total_records": 3168,
+      "valid_records": 3168,
+      "invalid_records": 0,
+      "missing_values_total": 0,
+      "duplicate_records": 0,
+      "geometry_errors": 0,
+      "crs_problems": 1,
+      "flagged_outliers": 0,
+      "warnings": 1,
+      "errors": 0,
+      "missing_values": {},
+      "crs_problem_details": [
+        "raster file has no usable CRS (no CRS in the file); the provider's documented CRS EPSG:4326 is assigned"
+      ],
+      "warning_messages": [
+        "crs: raster file has no usable CRS (no CRS in the file); the provider's documented CRS EPSG:4326 is assigned"
+      ],
+      "error_messages": [],
+      "issues": [
+        {
+          "check": "crs",
+          "severity": "warning",
+          "count": 1,
+          "message": "raster file has no usable CRS (no CRS in the file); the provider's documented CRS EPSG:4326 is assigned",
+          "column": null,
+          "examples": []
+        }
+      ],
+      "extra": {
+        "restored_summary": {
+          "dataset": "magnetics",
+          "total_records": 3168,
+          "valid_records": 3168,
+          "invalid_records": 0,
+          "missing_values_total": 0,
+          "duplicate_records": 0,
+          "geometry_errors": 0,
+          "crs_problems": 1,
+          "flagged_outliers": 0,
+          "warnings": 1,
+          "errors": 0
+        }
+      }
+    },
+    {
+      "dataset": "dem",
+      "total_records": 5068800,
+      "valid_records": 5068800,
+      "invalid_records": 0,
+      "missing_values_total": 0,
+      "duplicate_records": 0,
+      "geometry_errors": 0,
+      "crs_problems": 0,
+      "flagged_outliers": 0,
+      "warnings": 0,
+      "errors": 0,
+      "missing_values": {},
+      "crs_problem_details": [],
+      "warning_messages": [],
+      "error_messages": [],
+      "issues": [
+        {
+          "check": "raster_nodata",
+          "severity": "info",
+          "count": 4559,
+          "message": "0.1% of cells are nodata",
+          "column": null,
+          "examples": []
+        }
+      ],
+      "extra": {
+        "restored_summary": {
+          "dataset": "dem",
+          "total_records": 5068800,
+          "valid_records": 5068800,
+          "invalid_records": 0,
+          "missing_values_total": 0,
+          "duplicate_records": 0,
+          "geometry_errors": 0,
+          "crs_problems": 0,
+          "flagged_outliers": 0,
+          "warnings": 0,
+          "errors": 0
+        }
+      }
+    },
+    {
+      "dataset": "provinces",
+      "total_records": 4,
+      "valid_records": 4,
+      "invalid_records": 0,
+      "missing_values_total": 0,
+      "duplicate_records": 0,
+      "geometry_errors": 0,
+      "crs_problems": 0,
+      "flagged_outliers": 0,
+      "warnings": 1,
+      "errors": 0,
+      "missing_values": {
+        "name": 0,
+        "boundary_type": 0,
+        "shape_id": 0
+      },
+      "crs_problem_details": [],
+      "warning_messages": [
+        "extent: only 5% of the dataset extent overlaps the study area"
+      ],
+      "error_messages": [],
+      "issues": [
+        {
+          "check": "extent",
+          "severity": "warning",
+          "count": 4,
+          "message": "only 5% of the dataset extent overlaps the study area",
+          "column": null,
+          "examples": []
+        }
+      ],
+      "extra": {
+        "restored_summary": {
+          "dataset": "provinces",
+          "total_records": 4,
+          "valid_records": 4,
+          "invalid_records": 0,
+          "missing_values_total": 0,
+          "duplicate_records": 0,
+          "geometry_errors": 0,
+          "crs_problems": 0,
+          "flagged_outliers": 0,
+          "warnings": 1,
+          "errors": 0
+        }
+      }
+    },
+    {
+      "dataset": "districts",
+      "total_records": 15,
+      "valid_records": 15,
+      "invalid_records": 0,
+      "missing_values_total": 0,
+      "duplicate_records": 0,
+      "geometry_errors": 0,
+      "crs_problems": 0,
+      "flagged_outliers": 0,
+      "warnings": 1,
+      "errors": 0,
+      "missing_values": {
+        "name": 0,
+        "boundary_type": 0,
+        "shape_id": 0
+      },
+      "crs_problem_details": [],
+      "warning_messages": [
+        "extent: only 21% of the dataset extent overlaps the study area"
+      ],
+      "error_messages": [],
+      "issues": [
+        {
+          "check": "extent",
+          "severity": "warning",
+          "count": 15,
+          "message": "only 21% of the dataset extent overlaps the study area",
+          "column": null,
+          "examples": []
+        }
+      ],
+      "extra": {
+        "restored_summary": {
+          "dataset": "districts",
+          "total_records": 15,
+          "valid_records": 15,
+          "invalid_records": 0,
+          "missing_values_total": 0,
+          "duplicate_records": 0,
+          "geometry_errors": 0,
+          "crs_problems": 0,
+          "flagged_outliers": 0,
+          "warnings": 1,
+          "errors": 0
+        }
+      }
+    },
+    {
+      "dataset": "database",
+      "total_records": 402,
+      "valid_records": 402,
+      "invalid_records": 0,
+      "missing_values_total": 0,
+      "duplicate_records": 0,
+      "geometry_errors": 0,
+      "crs_problems": 0,
+      "flagged_outliers": 0,
+      "warnings": 0,
+      "errors": 0,
+      "missing_values": {},
+      "crs_problem_details": [],
+      "warning_messages": [],
+      "error_messages": [],
+      "issues": [],
+      "extra": {
+        "checks": {
+          "geology.rows": {
+            "expected": 5,
+            "in_database": 5
+          },
+          "mineral_occurrences.rows": {
+            "expected": 47,
+            "in_database": 47
+          },
+          "mining_areas.rows": {
+            "expected": 329,
+            "in_database": 329
+          },
+          "magnetics.rows": {
+            "expected": 1,
+            "in_database": 1
+          },
+          "dem.rows": {
+            "expected": 1,
+            "in_database": 1
+          },
+          "provinces.rows": {
+            "expected": 4,
+            "in_database": 4
+          },
+          "districts.rows": {
+            "expected": 15,
+            "in_database": 15
+          },
+          "geological_units": {
+            "invalid_geometries": 0,
+            "srids": [
+              4326
+            ],
+            "outside_bbox": 0
+          },
+          "geological_structures": {
+            "invalid_geometries": 0,
+            "srids": [
+              4326
+            ],
+            "outside_bbox": 0
+          },
+          "mineral_occurrences": {
+            "invalid_geometries": 0,
+            "srids": [
+              4326
+            ],
+            "outside_bbox": 0
+          },
+          "geochemical_samples": {
+            "invalid_geometries": 0,
+            "srids": [
+              4326
+            ],
+            "outside_bbox": 0
+          },
+          "geophysical_measurements": {
+            "invalid_geometries": 0,
+            "srids": [
+              4326
+            ],
+            "outside_bbox": 0
+          },
+          "geographic_boundaries": {
+            "invalid_geometries": 0,
+            "srids": [
+              4326
+            ],
+            "outside_bbox": 0
+          },
+          "tables_with_gist_index": [
+            "datasets",
+            "geochemical_samples",
+            "geographic_boundaries",
+            "geological_structures",
+            "geological_units",
+            "geophysical_measurements",
+            "mineral_occurrences",
+            "raster_layers"
+          ],
+          "integrated_samples": 0
+        }
+      }
+    }
+  ]
+}

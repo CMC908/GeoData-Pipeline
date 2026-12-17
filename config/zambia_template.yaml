@@ -1,7 +1,8 @@
 # Zambia adaptation TEMPLATE - Copperbelt Province (Central African Copperbelt).
 #
-# STATUS: template only. This file contains NO Zambian data and the pipeline
-# has NOT been run for Zambia. Every dataset below is a *candidate* source:
+# STATUS: template only, for NATIONAL data that are not openly available (Geological
+# Survey Department sheets, geochemistry). The run on OPEN data is config/zambia.yaml.
+# Every dataset below is a *candidate* source:
 #   verified: false   -> access, licence, schema and CRS have not been checked
 #                        by this project; check them before use.
 #   kind: local_file  -> place the file you obtained (under its licence) at
@@ -11,8 +12,8 @@
 # See docs/zambia_adaptation.md for the full adaptation procedure.
 
 region:
-  id: zambia_copperbelt
-  name: Copperbelt Province, Zambia (template)
+  id: zambia_copperbelt_national
+  name: Copperbelt Province, Zambia (template for national GSD data)
   country: Zambia
   status: template
   bbox: [26.8, -13.6, 29.0, -12.0]   # west, south, east, north (WGS 84 lon/lat) - approximate province extent

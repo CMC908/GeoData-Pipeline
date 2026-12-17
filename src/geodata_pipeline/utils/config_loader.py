@@ -20,8 +20,9 @@ import yaml
 
 PROJECT_ROOT = Path(__file__).resolve().parents[3]
 CONFIG_DIR = PROJECT_ROOT / "config"
-REGION_ALIASES = {"australia": "australia", "mount_isa": "australia", "zambia": "zambia_template",
-                  "zambia_template": "zambia_template"}
+REGION_ALIASES = {"australia": "australia", "mount_isa": "australia", "zambia": "zambia",
+                  "copperbelt": "zambia", "zambia_copperbelt": "zambia", "zambia_template": "zambia_template"}
+KINDS = ("arcgis_feature", "wfs", "thredds_ncss", "local_file", "remote_vector", "raster_window")
 _ENV = re.compile(r"\$\{([A-Za-z_][A-Za-z0-9_]*)(?::-([^}]*))?\}")
 
 
@@ -86,6 +87,12 @@ def validate_config(cfg: dict[str, Any]) -> None:
     for key, ds in cfg["datasets"].items():
         if "kind" not in ds or "target_table" not in ds:
             raise ConfigError(f"datasets.{key} needs 'kind' and 'target_table'")
+        if ds["kind"] not in KINDS:
+            raise ConfigError(f"datasets.{key}.kind must be one of {KINDS}, not {ds['kind']!r}")
+        if ds["kind"] in ("arcgis_feature", "wfs", "thredds_ncss", "remote_vector") and not ds.get("url"):
+            raise ConfigError(f"datasets.{key} ({ds['kind']}) needs 'url'")
+        if ds["kind"] == "raster_window" and not (ds.get("url") or ds.get("urls")):
+            raise ConfigError(f"datasets.{key} (raster_window) needs 'url' or 'urls'")
         if ds.get("data_type") not in DATA_TYPES:
             raise ConfigError(f"datasets.{key}.data_type must be one of {sorted(DATA_TYPES)} (matches the "
                               f"database CHECK constraint), got {ds.get('data_type')!r}")

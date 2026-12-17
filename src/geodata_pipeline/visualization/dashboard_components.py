@@ -129,10 +129,10 @@ def engine_or_none() -> Any:
 
 # ----------------------------------------------------------------------- UI
 def sidebar() -> None:
-    regions = [r for r in available_regions() if r in ("australia", "zambia_template")] or ["australia"]
-    st.sidebar.selectbox("Region configuration", regions, key="region",
-                         format_func=lambda r: {"australia": "Mount Isa, Queensland (active)",
-                                                "zambia_template": "Zambia Copperbelt (template - no data)"}.get(r, r))
+    known = {"australia": "Mount Isa, Queensland", "zambia": "Zambia Copperbelt (open data, limited)",
+             "zambia_template": "Zambia Copperbelt (national-data template, no data)"}
+    regions = [r for r in known if r in available_regions()] or ["australia"]
+    st.sidebar.selectbox("Region configuration", regions, key="region", format_func=lambda r: known.get(r, r))
     run = latest_run()
     if run:
         st.sidebar.caption(f"Last run {STATUS_ICON.get(run['status'], '')} {run['status']} · "
@@ -140,8 +140,15 @@ def sidebar() -> None:
     s = db_status()
     st.sidebar.caption("🟢 PostGIS connected" if s.get("ok") and s.get("postgis") else
                         "🟠 database reachable, PostGIS missing" if s.get("ok") else "⚪ database not connected")
-    st.sidebar.caption("Data: Geological Survey of Queensland, Queensland Department of Resources and "
-                       "Geoscience Australia, CC BY 4.0.")
+    st.sidebar.caption("Data: " + " ".join(str(cfg().get("attribution", "")).split()))
+
+
+def base_label() -> str:
+    """Name of the integration base layer ("Geochemical samples", "MRDS sites", ...)."""
+    c = cfg()
+    base = c.get("integration", {}).get("base", "")
+    ds = c["datasets"].get(base, {})
+    return str(ds.get("map_label") or ds.get("title") or base)
 
 
 def no_data_notice() -> None:

@@ -104,8 +104,10 @@ def _validate_raster(ctx: PipelineContext, key: str, work: dict[str, Any]) -> Qu
     info = work["raw_info"]
     rep = QualityReport(dataset=key, total_records=info["width"] * info["height"])
     if info["crs"] is None or info.get("placeholder_crs"):
-        assumed = ctx.cfg["region"].get("source_crs", "EPSG:4283")
-        rep.crs_problems.append(f"raster file has no usable CRS (GDAL placeholder sphere); the provider's "
+        ds = ctx.cfg["datasets"][key]
+        assumed = ds.get("declared_crs") or ctx.cfg["region"].get("source_crs", "EPSG:4283")
+        why = "GDAL placeholder sphere" if info["crs"] else "no CRS in the file"
+        rep.crs_problems.append(f"raster file has no usable CRS ({why}); the provider's "
                                 f"documented CRS {assumed} is assigned")
         rep.add(Issue("crs", "warning", 1, rep.crs_problems[-1]))
     rep.extra["raw_raster"] = info
@@ -121,14 +123,14 @@ def _finish_raster(ctx: PipelineContext, key: str, work: dict[str, Any]) -> Data
     ds = ctx.cfg["datasets"][key]
     out = ctx.processed_dir / "rasters" / f"{key}.tif"
     path, info = ingest_raster(work["raw_path"], out, ds.get("variable"),
-                               ctx.cfg["region"].get("source_crs", "EPSG:4283"))
+                               ds.get("declared_crs") or ctx.cfg["region"].get("source_crs", "EPSG:4283"))
     info["unit"] = ds.get("unit")
     rep = work["report"]
     rep.extra["raster"] = info
     rep.add(Issue("raster_nodata", "info" if info["nodata_fraction"] < 0.2 else "warning",
                   int(round(info["nodata_fraction"] * rep.total_records)),
                   f"{info['nodata_fraction']:.1%} of cells are nodata"))
-    ctx.lineage.add_step(key, "raster_to_geotiff", "NetCDF subset -> north-up, tiled, compressed GeoTIFF in the "
+    ctx.lineage.add_step(key, "raster_to_geotiff", "raster subset -> north-up, tiled, compressed GeoTIFF in the "
                          "native grid (values unchanged; nodata = -99999)",
                          **{k: info[k] for k in ("width", "height", "crs", "nodata_fraction")})
     ctx.lineage.record_output(key, "geotiff", path, unit=ds.get("unit"))

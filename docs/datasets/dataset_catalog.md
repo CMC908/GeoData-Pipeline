@@ -108,3 +108,19 @@ native grid and CRS.
 - High-resolution national magnetic grids (~90 m) – the 3× stride subset was enough for per-sample
   values; change `stride` in `config/australia.yaml` for full resolution (≈9× larger download).
 - Company exploration data (open-file reports, QDEX) – not machine-downloadable in a consistent schema.
+
+## Zambia Copperbelt (open data)
+
+Region `zambia_copperbelt`, bbox **26.8–29.0 °E, 13.6–12.0 °S** (`config/zambia.yaml`), downloaded
+2026-12-17. Raw files and `.meta.json` sidecars are in `data/raw/zambia_copperbelt/`. **Limitations:**
+`docs/zambia_adaptation.md`.
+
+| Key | Dataset | Provider | Method | Raw size | Records | Source CRS | Licence |
+|---|---|---|---|---|---|---|---|
+| geology | Surficial geology of Africa, 1:5M (OFR 97-470A, GEO2_7G) | USGS | GDAL range read from remote zip | 4.2 MB | 5 polygons | EPSG:4326 (declared; no .prj) | Public domain |
+| mineral_occurrences | Mineral Resources Data System | USGS | ArcGIS REST query | < 0.1 MB | 47 points | EPSG:4326 | Public domain |
+| mining_areas | Copperbelt mining extent (doi:10.5066/P9LWU4FT), `Mining = 1` | USGS | zip download, read, deleted | 0.1 MB | 329 cells of 1 km² | EPSG:32735 | Public domain |
+| magnetics | EMAG2v3, 4 km upward continued | NOAA NCEI | GDAL window of remote GeoTIFF | < 0.1 MB | 66 × 48 | EPSG:4326 (declared) | Public domain |
+| dem | Copernicus DEM GLO-90, 6 COG tiles | ESA / Copernicus (AWS open data) | GDAL windows, mosaicked | 15 MB | 2,640 × 1,920 | EPSG:4326 | Copernicus DEM licence |
+| provinces | ZMB ADM1 | geoBoundaries | zip download | 3.6 MB | 4 polygons | EPSG:4326 | CC BY 4.0 |
+| districts | ZMB ADM2 | geoBoundaries | zip download | 4.7 MB | 15 polygons | EPSG:4326 | CC BY 4.0 |

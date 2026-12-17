@@ -1,0 +1,180 @@
+# Zambia - Copperbelt Province, run on OPEN data only.
+#
+# Every dataset below is real and openly downloadable, and was checked by this project on 2026-12-17
+# (access, licence, fields, CRS). The open data available for Zambia are much coarser than the
+# Queensland data, and there is NO open geochemistry - see docs/zambia_adaptation.md, "Limitations of
+# the open Zambian data", before using any result. Nothing is invented to fill the gaps.
+# National Geological Survey Department data (1:100k-1:1M sheets, geochemistry) are not openly
+# available; config/zambia_template.yaml shows how they would be added as local files.
+
+region:
+  id: zambia_copperbelt
+  name: Copperbelt Province, Zambia (open global/continental data)
+  country: Zambia
+  status: active
+  bbox: [26.8, -13.6, 29.0, -12.0]   # west, south, east, north (WGS 84 lon/lat); includes part of the DRC
+  source_crs: EPSG:4326                # all sources below are WGS 84 geographic (or declared so, with evidence)
+  projected_crs: EPSG:32735            # WGS 84 / UTM zone 35S, for distances and areas
+  notice: >-
+    Open data only, and much coarser than Queensland: no open geochemistry or faults; geology is
+    1:5,000,000 and age-only (97% of the area is one "Precambrian" polygon); MRDS has 47 sites with
+    approximate (sometimes wrong) positions; magnetics are ~3.6 km cells; mining extent is a 1 km grid.
+    The integrated table is built on MRDS sites. See docs/zambia_adaptation.md (Limitations).
+
+datasets:
+  geology:
+    title: Surficial geology of Africa, 1:5,000,000 (geo7_2ag / GEO2_7G)
+    data_type: geological
+    kind: remote_vector
+    # USGS Open-File Report 97-470A, version 2.0 (2002); shapefile read inside the zip by HTTP range requests.
+    url: https://pubs.usgs.gov/of/1997/0470a/ofr97470A.zip
+    member: WIN/AV_32/GEO2_7G.SHP
+    access: range
+    provider: U.S. Geological Survey (Persits et al., 2002, OFR 97-470A)
+    licence: Public domain (U.S. Government work)
+    # The shapefile has no .prj. The FGDC metadata shipped with it (METADATA/GEO2_7.HTM) states that GEO2_7G
+    # is the "geographic coordinates" version on datum D_WGS_1984.
+    declared_crs: EPSG:4326
+    target_table: geological_units
+    field_map:
+      source_feature_id: GEO2_7G_ID
+      map_symbol: GLG
+    derive:
+      # GLG code list from the FGDC metadata (Attribute_Label: GLG). The map divides units by age only.
+      unit_name: {lookup: map_symbol, values: {Q: Quaternary (undivided), Qe: Holocene, Qp: Pleistocene,
+                  QT: Cenozoic, T: Tertiary, Mz: Mesozoic, TK: Tertiary-Cretaceous, K: Cretaceous,
+                  KJ: Cretaceous-Jurassic, J: Jurassic, Jl: Lower Jurassic, JTr: Jurassic-Triassic, Tr: Triassic,
+                  Trl: Lower Triassic, MzPz: Mesozoic-Paleozoic, KC: Cretaceous-Carboniferous,
+                  JC: Jurassic-Carboniferous, Pz: Paleozoic, P: Permian, TrP: Triassic-Permian,
+                  PC: Permian-Carboniferous, C: Carboniferous, CD: Carboniferous-Devonian, D: Devonian,
+                  Du: Upper/Middle Devonian, DS: Devonian-Silurian, S: Silurian, SO: Silurian-Ordovician,
+                  OCm: Ordovician-Cambrian, pCm: Precambrian, PzpC: Paleozoic-Precambrian, Qv: Quaternary igneous,
+                  Ti: Tertiary igneous, Mi: Mesozoic igneous, MiPi: Mesozoic-Paleozoic igneous,
+                  Pi: Paleozoic igneous, Kimb: Kimberlites, S_d: Salt domes, H2O: Water (river or lake), Sea: Sea}}
+      age: {lookup: map_symbol, values: {Q: Quaternary, Qe: Holocene, Qp: Pleistocene, QT: Cenozoic,
+            pCm: Precambrian, PzpC: Paleozoic-Precambrian}}
+      rock_type: {lookup: map_symbol, values: {Q: surficial deposits, Qe: surficial deposits,
+                  Qp: surficial deposits, QT: surficial deposits, pCm: Precambrian rocks (lithology not divided),
+                  Qv: igneous, Ti: igneous, Mi: igneous, MiPi: igneous, Pi: igneous, Kimb: igneous,
+                  H2O: water}}
+    required: [source_feature_id, unit_name]
+
+  mineral_occurrences:
+    title: Mineral Resources Data System (MRDS) sites
+    map_label: MRDS sites
+    data_type: mineral_occurrence
+    kind: arcgis_feature
+    url: https://energy.usgs.gov/arcgis/rest/services/Hosted/Mineral_Resource_Data_System/FeatureServer/0
+    provider: U.S. Geological Survey (MRDS; systematic updates ceased in 2011)
+    licence: Public domain (U.S. Government work)
+    target_table: mineral_occurrences
+    field_map:
+      source_site_id: dep_id
+      name: site_name
+      mine_status: dev_stat
+      commodities: code_list
+    derive:
+      main_commodity: {first_token_of: commodities, title_case: true}   # "CU CO" -> "Cu"
+    required: [source_site_id]
+
+  mining_areas:
+    title: Large-scale and artisanal mining extent, Copperbelt (1 km grid, 2019-2023 imagery)
+    data_type: geographic
+    kind: remote_vector
+    # USGS data release doi:10.5066/P9LWU4FT. ScienceBase does not support range requests, so the 4.5 MB
+    # zip is downloaded, read and deleted (its SHA-256 is kept in the raw file's .meta.json).
+    url: https://www.sciencebase.gov/catalog/file/get/64dfd268d34e5f6cd553c2cf?f=__disk__7f%2F94%2Fde%2F7f94de1d8ecf742ab39928ea5c276de11e087a9a
+    member: Mining_Extent_Commodities_Final_reconciled_2.shp
+    access: download
+    where: Mining = 1          # the layer is a 1 km grid; cells with Mining = 0 are "no mining observed"
+    provider: U.S. Geological Survey (Mining in the Copperbelt of the DRC and Zambia, 2023)
+    licence: Public domain (U.S. Government work)
+    target_table: geographic_boundaries
+    map_style: fill
+    map_label: Mining cell (1 km)
+    field_map:
+      boundary_type: Scale
+      commodities_zambia: Comm_Zam
+      commodities_drc: Comm_DRC
+      imagery_date: Date
+    derive:
+      boundary_type: {lookup: boundary_type, values: {LSM: large-scale mining, ASM: artisanal and small-scale mining}}
+      name: {sequence: "mining-cell-{:04d}"}
+    required: [name, boundary_type]
+
+  magnetics:
+    title: Earth Magnetic Anomaly Grid EMAG2v3, 2 arc-minute, at 4 km altitude
+    data_type: geophysical
+    kind: raster_window
+    url: https://www.ngdc.noaa.gov/geomag/data/EMAG2/EMAG2_V3_20170530/EMAG2_V3_20170530_UpCont.tif
+    # The GeoTIFF has no CRS tag; EMAG2_readme.txt gives coordinates as "Geographic ... WGS84".
+    declared_crs: EPSG:4326
+    unit: nT
+    provider: NOAA National Centers for Environmental Information (Meyer, Saltus & Chulliat, 2017)
+    licence: Public domain (U.S. Government work); cite doi:10.7289/V5H70CVX
+    target_table: raster_layers
+
+  dem:
+    title: Copernicus DEM GLO-90 (90 m), 6 tiles mosaicked
+    data_type: elevation
+    kind: raster_window
+    urls:
+      - https://copernicus-dem-90m.s3.amazonaws.com/Copernicus_DSM_COG_30_S13_00_E026_00_DEM/Copernicus_DSM_COG_30_S13_00_E026_00_DEM.tif
+      - https://copernicus-dem-90m.s3.amazonaws.com/Copernicus_DSM_COG_30_S13_00_E027_00_DEM/Copernicus_DSM_COG_30_S13_00_E027_00_DEM.tif
+      - https://copernicus-dem-90m.s3.amazonaws.com/Copernicus_DSM_COG_30_S13_00_E028_00_DEM/Copernicus_DSM_COG_30_S13_00_E028_00_DEM.tif
+      - https://copernicus-dem-90m.s3.amazonaws.com/Copernicus_DSM_COG_30_S14_00_E026_00_DEM/Copernicus_DSM_COG_30_S14_00_E026_00_DEM.tif
+      - https://copernicus-dem-90m.s3.amazonaws.com/Copernicus_DSM_COG_30_S14_00_E027_00_DEM/Copernicus_DSM_COG_30_S14_00_E027_00_DEM.tif
+      - https://copernicus-dem-90m.s3.amazonaws.com/Copernicus_DSM_COG_30_S14_00_E028_00_DEM/Copernicus_DSM_COG_30_S14_00_E028_00_DEM.tif
+    unit: m
+    provider: European Space Agency / Copernicus (DLR, Airbus Defence and Space)
+    licence: Copernicus DEM licence - free use with attribution
+    target_table: raster_layers
+
+  provinces:
+    title: Provinces of Zambia (ADM1, geoBoundaries)
+    map_label: Province boundary
+    data_type: geographic
+    kind: remote_vector
+    url: https://www.geoboundaries.org/data/snapshots/1c423398df24ddf6e730b116567d2181c9782778d0459c3f3b76ca2f9f12b6bc/gbOpen/ZMB/ADM1/geoBoundaries-ZMB-ADM1.geojson
+    access: download
+    provider: geoBoundaries (William & Mary geoLab); source Zambia Data Hub, 2020
+    licence: CC BY 4.0
+    target_table: geographic_boundaries
+    field_map:
+      name: shapeName
+      boundary_type: shapeType
+      shape_id: shapeID
+    required: [name]
+
+  districts:
+    title: Districts of Zambia (ADM2, geoBoundaries)
+    map_label: District boundary
+    data_type: geographic
+    kind: remote_vector
+    url: https://www.geoboundaries.org/data/snapshots/1c423398df24ddf6e730b116567d2181c9782778d0459c3f3b76ca2f9f12b6bc/gbOpen/ZMB/ADM2/geoBoundaries-ZMB-ADM2.geojson
+    access: download
+    provider: geoBoundaries (William & Mary geoLab); source GRID3 and Office of the Surveyor General, 2020
+    licence: CC BY 4.0
+    target_table: geographic_boundaries
+    field_map:
+      name: shapeName
+      boundary_type: shapeType
+      shape_id: shapeID
+    required: [name]
+
+# No open geochemistry exists for Zambia, so integration uses the MRDS sites as the base layer:
+# each site gets its geology unit, the nearest mapped mining cell, and magnetics/elevation values.
+integration:
+  base: mineral_occurrences
+  base_id_column: source_site_id
+  point_in_polygon: [geology]
+  nearest_point:
+    mining_areas: {max_distance_m: 10000, id_column: name}
+  raster_sample: [magnetics, dem]
+
+attribution: >-
+  Geology: U.S. Geological Survey OFR 97-470A (public domain). Mineral sites: USGS MRDS (public domain).
+  Mining extent: USGS doi:10.5066/P9LWU4FT (public domain). Magnetics: EMAG2v3, NOAA NCEI
+  doi:10.7289/V5H70CVX. Elevation: Copernicus DEM GLO-90, (c) DLR e.V. 2010-2014 and (c) Airbus Defence
+  and Space GmbH 2014-2018, provided under COPERNICUS by the European Union and ESA. Boundaries:
+  geoBoundaries, CC BY 4.0.

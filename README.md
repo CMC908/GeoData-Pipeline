@@ -8,8 +8,12 @@ lineage and performance. A Streamlit dashboard shows the results.
 
 The configured and tested region is the **Mount Isa–Cloncurry copper district, Queensland, Australia**.
 It draws on nine real datasets from the Geological Survey of Queensland, the Queensland Department of
-Resources and Geoscience Australia, all licensed CC BY 4.0. A Zambia (Copperbelt) template documents how
-to adapt the pipeline; it contains no Zambian data.
+Resources and Geoscience Australia, all licensed CC BY 4.0.
+
+A second region, the **Copperbelt, Zambia**, runs on seven real open datasets (USGS, NOAA,
+Copernicus, geoBoundaries). These are much coarser and less complete than the Queensland data: there
+is no open geochemistry or fault data, and the geology is 1:5,000,000. See
+[Limitations of the open Zambian data](docs/zambia_adaptation.md#limitations-of-the-open-zambian-data).
 
 > New here? Read [START_HERE.md](START_HERE.md). For what was tested and what was not, see
 > [COMPLETION_REPORT.md](COMPLETION_REPORT.md).
@@ -72,7 +76,26 @@ Full instructions: [Linux/macOS](docs/installation_linux.md) · [Windows](docs/i
   - `validate_outputs.py`: 81/81 checks passed.
   - COPY is 5.8× faster than row-by-row INSERT.
   - The GiST index makes the "samples within 500 m of a fault" query 2,199× faster (0.066 s vs 145 s).
-- Tests: 92 passed (unit, integration with PostGIS, performance). ruff and mypy are clean.
+- Tests: 101 passed (unit, integration with PostGIS, performance). ruff and mypy are clean.
+
+## Results (Zambia Copperbelt run, open data, 2026-12-17)
+
+`python scripts/run_pipeline.py --region zambia` completes all 12 steps; `validate_outputs.py --region
+zambia`: 65/65 checks passed.
+
+| Dataset | Source | Records |
+|---|---|---|
+| geology | USGS surficial geology of Africa, 1:5M | 5 polygons |
+| mineral_occurrences | USGS MRDS | 47 sites (42 Cu) |
+| mining_areas | USGS Copperbelt mining extent, 1 km grid | 329 cells (247 large-scale, 82 artisanal/small-scale) |
+| magnetics | NOAA EMAG2v3 | 66 × 48 cells (~3.6 km) |
+| dem | Copernicus GLO-90 (6 tiles) | 2,640 × 1,920 cells |
+| provinces / districts | geoBoundaries ZMB | 4 / 15 |
+
+With no open geochemistry, the integrated table is built on the 47 MRDS sites: geology matched 47/47,
+a mining cell within 10 km for 42/47 (median 814 m), and magnetics and elevation for all 47.
+**The results show that the pipeline works on Zambian data, not that open data support exploration
+analysis.** For example, 97 % of the study area is a single "Precambrian" geology polygon.
 
 
 ## Project structure
@@ -80,7 +103,7 @@ Full instructions: [Linux/macOS](docs/installation_linux.md) · [Windows](docs/i
 ```
 GeoData-Pipeline/
 ├── app.py                         Streamlit dashboard (9 pages in src/geodata_pipeline/app_pages)
-├── config/                        default.yaml · australia.yaml · zambia_template.yaml · database.yaml.example
+├── config/                        default.yaml · australia.yaml · zambia.yaml · zambia_template.yaml · database.yaml.example
 ├── data/                          raw/ (downloads + .meta.json) · staging/ (GeoParquet) · processed/ · exports/ · samples/
 ├── docs/                          architecture · methodology · data_dictionary · installation · user_guide ·
 │                                  zambia_adaptation · troubleshooting · research/ · datasets/

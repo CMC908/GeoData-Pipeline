@@ -17,9 +17,11 @@ from typing import Any
 
 import geopandas as gpd
 import pandas as pd
+from pyproj import CRS
 
 from geodata_pipeline.ingestion.field_mapping import apply_field_map
 from geodata_pipeline.ingestion.remote_download import Downloader, DownloadSettings
+from geodata_pipeline.ingestion.remote_gdal import raster_window, remote_vector_subset
 from geodata_pipeline.ingestion.vector_ingestion import read_vector
 from geodata_pipeline.processing.coordinate_transformation import area_km2, length_km, to_crs
 from geodata_pipeline.processing.data_cleaning import (
@@ -120,8 +122,17 @@ def new_context(cfg: dict[str, Any], run_id: str, force_download: bool = False,
 # Acquisition
 # --------------------------------------------------------------------------- #
 def raw_path_for(ctx: PipelineContext, key: str, ds: dict[str, Any]) -> Path:
-    ext = {"arcgis_feature": ".geojson", "wfs": ".geojson", "thredds_ncss": ".nc"}.get(ds["kind"], "")
+    ext = {"arcgis_feature": ".geojson", "wfs": ".geojson", "thredds_ncss": ".nc", "remote_vector": ".geojson",
+           "raster_window": ".tif"}.get(ds["kind"], "")
     return ctx.raw_dir / key / f"{key}{ext}"
+
+
+def region_epsg(cfg: dict[str, Any]) -> int:
+    """EPSG code of the region's source CRS (the CRS the bbox is given in)."""
+    epsg = CRS.from_user_input(cfg["region"].get("source_crs", "EPSG:4326")).to_epsg()
+    if epsg is None:
+        raise ValueError("region.source_crs must be an EPSG code")
+    return int(epsg)
 
 
 def acquire(ctx: PipelineContext, key: str) -> tuple[Path, dict[str, Any]]:
@@ -137,11 +148,20 @@ def acquire(ctx: PipelineContext, key: str) -> tuple[Path, dict[str, Any]]:
     else:
         dl = ctx.downloader()
         kind = ds["kind"]
+        epsg = region_epsg(ctx.cfg)
         if kind == "arcgis_feature":
-            meta = dl.arcgis_features(ds["url"], bbox, dest, max_allowable_offset=ds.get("simplify_deg"),
-                                      force=ctx.force_download)
+            meta = dl.arcgis_features(ds["url"], bbox, dest, in_sr=epsg, out_sr=epsg,
+                                      max_allowable_offset=ds.get("simplify_deg"), force=ctx.force_download,
+                                      where=ds.get("where", "1=1"))
         elif kind == "wfs":
-            meta = dl.wfs_features(ds["url"], ds["type_name"], bbox, dest, force=ctx.force_download)
+            meta = dl.wfs_features(ds["url"], ds["type_name"], bbox, dest, srs=epsg, force=ctx.force_download)
+        elif kind == "remote_vector":
+            meta = remote_vector_subset(dl, ds["url"], bbox, dest, member=ds.get("member"), where=ds.get("where"),
+                                        access=ds.get("access", "range"), force=ctx.force_download,
+                                        bbox_crs=f"EPSG:{epsg}")
+        elif kind == "raster_window":
+            urls = ds["urls"] if "urls" in ds else [ds["url"]]
+            meta = raster_window(dl, urls, bbox, dest, force=ctx.force_download)
         elif kind == "thredds_ncss":
             meta = dl.thredds_subset(ds["url"], ds.get("variable", "Band1"), bbox, dest, ds.get("stride", 1),
                                      force=ctx.force_download)
@@ -180,7 +200,40 @@ def read_and_map(ctx: PipelineContext, key: str, raw: Path) -> gpd.GeoDataFrame:
     mapped, missing = apply_field_map(g, ds.get("field_map"))
     ctx.lineage.add_step(key, "map_fields", "renamed source fields to the standard schema; unmapped source fields "
                          "kept verbatim in 'attributes'", missing_source_fields=missing, records=len(mapped))
+    if ds.get("derive"):
+        mapped = derive_fields(mapped, ds["derive"])
+        ctx.lineage.add_step(key, "derive_fields", "standard fields derived from mapped fields as configured "
+                             "(lookup tables, first token, constants)", rules=ds["derive"])
     return mapped
+
+
+def derive_fields(gdf: gpd.GeoDataFrame, rules: dict[str, dict[str, Any]]) -> gpd.GeoDataFrame:
+    """Fill standard fields from other columns. Supported rules (one per field):
+
+    * ``{lookup: <column>, values: {code: label}}`` - documented code list (unknown codes kept as the code)
+    * ``{first_token_of: <column>, title_case: true}`` - e.g. MRDS commodity list "CU CO" -> "Cu"
+    * ``{template: "{scale} mining area"}`` - built from other columns
+    * ``{constant: <value>}``
+    * ``{sequence: "cell-{:04d}"}`` - identifier for sources that have none (source order)
+    """
+    out = gdf.copy()
+    for col, rule in rules.items():
+        if "lookup" in rule:
+            src = out[rule["lookup"]].astype("string")
+            out[col] = src.map(lambda v, m=rule["values"]: m.get(v, v) if v is not pd.NA else None)
+        elif "first_token_of" in rule:
+            tok = out[rule["first_token_of"]].astype("string").str.strip().str.split(r"[\s,;]+", regex=True).str[0]
+            out[col] = tok.str.title() if rule.get("title_case") else tok
+        elif "template" in rule:
+            out[col] = out.apply(lambda r, t=rule["template"]: t.format(**{k: ("" if pd.isna(v) else v)
+                                                                             for k, v in r.items()}), axis=1)
+        elif "constant" in rule:
+            out[col] = rule["constant"]
+        elif "sequence" in rule:  # identifier for sources without one, in source order (stable for a given file)
+            out[col] = [rule["sequence"].format(i) for i in range(1, len(out) + 1)]
+        else:
+            raise ValueError(f"Unknown derive rule for {col}: {rule}")
+    return out
 
 
 def validate(ctx: PipelineContext, key: str, gdf: gpd.GeoDataFrame,

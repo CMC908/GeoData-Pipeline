@@ -194,6 +194,8 @@ def _geochem(ctx: MasterContext) -> tuple[str | None, gpd.GeoDataFrame | None]:
     p = ctx.products.get(base_key) if base_key else None
     if p is None or p.frame is None:
         return None, None
+    if "results" not in p.extra:  # base layer without analyses (e.g. mineral occurrences)
+        return base_key, gpd.GeoDataFrame(p.frame.copy(), geometry="geometry", crs=p.frame.crs)
     wide = analyte_wide(p.extra.get("results", pd.DataFrame()))
     g = p.frame.merge(wide, left_on="sample_id", right_index=True, how="left")
     g.columns = [c.lower() if c not in ("geometry",) else c for c in g.columns]
@@ -207,9 +209,12 @@ def step_integrate(ctx: MasterContext) -> int:
     layers = _layers(ctx)
     rasters = {k: p.raster_path for k, p in ctx.products.items() if p.raster_path}
     analytes = [c for c in samples.columns if c.endswith(("_ppm", "_ppb", "_wtpct", "_wt%", "_wt"))]
+    id_col = ctx.cfg["integration"].get("base_id_column", "sample_id")
+    keep = [c for c in dict.fromkeys([id_col, "site_id", "material_class", "group_type", "name", "main_commodity",
+                                      "commodities", "mine_status", "site_type", *analytes]) if c in samples.columns]
     integrated, coverage = integrate_samples(samples, {k: v for k, v in layers.items() if k != base_key}, rasters,
-                                             ctx.cfg, ["sample_id", "site_id", "material_class", "group_type",
-                                                      *analytes])
+                                             ctx.cfg, keep)
+    coverage["base"] = {"dataset": base_key, "table": ctx.products[base_key].table, "id_column": id_col}
     coverage["sampling_bias"] = sampling_bias_summary(samples, ctx.cfg["region"]["projected_crs"])
     coverage["analyte_columns"] = analytes
     ctx.integrated, ctx.integration_coverage = integrated, coverage
@@ -253,14 +258,18 @@ def _load_product(ctx: MasterContext, engine: Any, key: str, p: DatasetProduct) 
         with engine.connect() as c:
             if bulk_loader.table_count(c, p.table, state["dataset_id"]) == expected:
                 return {"key": key, "status": "unchanged", "rows": expected, "dataset_id": state["dataset_id"]}
-    info = {"file_format": detect_format(p.raw_path), "source_crs": ctx.cfg["region"].get("source_crs"),
+    url = ds.get("url") or ds["urls"][0]
+    info = {"file_format": detect_format(p.raw_path),
+            "source_crs": ds.get("declared_crs") or p.download.get("source_crs") or ctx.cfg["region"].get("source_crs"),
             "record_count": expected, "raw_path": relpath(p.raw_path, ctx.root),
             "raw_sha256": raw_sha, "downloaded_at": p.download.get("downloaded_utc"),
-            "version_info": {k: p.download.get(k) for k in ("etag", "last_modified", "feature_count")
-                             if p.download.get(k)} | {"cleaning": p.cleaning},
+            "version_info": {k: p.download.get(k) for k in ("etag", "last_modified", "feature_count",
+                                                             "source_feature_count", "archive_sha256")
+                             if p.download.get(k)} | {"cleaning": p.cleaning}
+            | ({"source_urls": ds["urls"]} if ds.get("urls") else {}),
             "extent_wkb": _extent_wkb(p)}
     with engine.begin() as c:
-        sid = bulk_loader.upsert_source(c, ds.get("provider", "unknown"), ds["url"], ds.get("licence", "unknown"),
+        sid = bulk_loader.upsert_source(c, ds.get("provider", "unknown"), url, ds.get("licence", "unknown"),
                                         ctx.cfg.get("attribution"))
         did = bulk_loader.upsert_dataset(c, sid, ctx.region, key, ds, info)
         rows = 0
@@ -300,6 +309,12 @@ INTEGRATED_MAP = {"geology_unit_name": "geology_unit_name", "geology_rock_type":
 
 def _load_integrated(ctx: MasterContext, engine: Any, dataset_id: int) -> int:
     if ctx.integrated is None:
+        return 0
+    base = ctx.cfg.get("integration", {}).get("base")
+    if base not in ctx.products or ctx.products[base].table != "geochemical_samples":
+        # geodata.integrated_samples is keyed on geochemical samples; other base layers are kept as files
+        log.info("Integrated table for base '%s' kept in files only (database table is for geochemical samples)",
+                 base)
         return 0
     df = pd.DataFrame(ctx.integrated.drop(columns="geometry"))
     with engine.begin() as c:
@@ -430,22 +445,33 @@ def step_visualisations(ctx: MasterContext) -> int:
     _, samples = _geochem(ctx)
     if samples is not None:
         layers[ctx.cfg["integration"]["base"]] = samples
+    ds_cfg = ctx.cfg["datasets"]
+    by_table = {t: [k for k, p in ctx.products.items() if p.table == t] for t in
+                ("geographic_boundaries", "geological_structures")}
+    fills = [k for k in by_table["geographic_boundaries"] if ds_cfg[k].get("map_style") == "fill"]
+    outlines = [k for k in by_table["geographic_boundaries"] if k not in fills]
+    base_key = ctx.cfg["integration"]["base"]
     made = [map_generator.overview_map(layers, prj, att, maps / "overview_map.png",
                                        f"{ctx.cfg['region']['name']} - integrated datasets",
-                                       bbox=ctx.cfg["region"]["bbox"])]
+                                       bbox=ctx.cfg["region"]["bbox"], outlines=outlines, fills=fills,
+                                       lines=by_table["geological_structures"], base_key=base_key,
+                                       labels={k: ds_cfg[k].get("map_label", k.replace("_", " ")) for k in ds_cfg})]
+    base_label = ds_cfg[base_key].get("map_label", ds_cfg[base_key]["title"]) if base_key in ds_cfg else "Samples"
     for key, p in ctx.products.items():
         if p.raster_path:
             unit = ctx.cfg["datasets"][key].get("unit", "")
             made.append(map_generator.raster_map(p.raster_path, ctx.cfg["datasets"][key]["title"], unit, att,
                                                  maps / f"raster_{key}.png", "terrain" if key == "dem" else "turbo",
-                                                 samples))
+                                                 samples, points_label=base_label))
     extents = {}
     for key, p in ctx.products.items():
         wkb = _extent_wkb(p)
         extents[key] = list(shapely.from_wkb(bytes.fromhex(wkb)).bounds) if wkb else []
     made.append(map_generator.coverage_map(extents, ctx.cfg["region"]["bbox"], maps / "dataset_coverage.png", att))
+    lab = {k: ds_cfg[k].get("map_label", k.replace("_", " ")) for k in ds_cfg}
     fm = map_generator.folium_map(layers, ctx.cfg["region"]["bbox"], att,
-                                  {k: p.raster_path for k, p in ctx.products.items() if p.raster_path})
+                                  {k: p.raster_path for k, p in ctx.products.items() if p.raster_path},
+                                  outlines={k: lab[k] for k in outlines}, fills={k: lab[k] for k in fills})
     fm.save(str(maps / "interactive_map.html"))
     made.append(maps / "interactive_map.html")
     ctx.state["maps"] = [relpath(Path(m), ctx.root) for m in made]

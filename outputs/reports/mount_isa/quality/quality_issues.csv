@@ -1,0 +1,30 @@
+dataset,check,severity,count,message,column,examples
+geology,invalid_geometry,warning,108,geometry is not OGC-valid (will be repaired with make_valid),,Self-intersection[139.570699191528 -20.5786755556821]; Self-intersection[139.664010375 -20.6026401249999]; Self-intersection[139.677148341199 -20.5329377377247]; Self-intersection[139.502740041429 -20.4967326825481]; Self-intersection[139.863227872679 -20.5141753793104]
+faults,missing_values,warning,53370,'name' is missing in 94% of records,name,
+faults,invalid_geometry,warning,13,geometry is not OGC-valid (will be repaired with make_valid),,Too few points in geometry component[139.7355 -20.22205]; Too few points in geometry component[140.74188 -21.24466]; Too few points in geometry component[140.58564 -20.76351]; Too few points in geometry component[140.6972 -20.70406]; Too few points in geometry component[140.69675 -20.6985]
+geochemistry,missing_values,warning,2416,'top_depth_m' is missing in 69% of records,top_depth_m,
+geochemistry,missing_values,warning,2416,'base_depth_m' is missing in 69% of records,base_depth_m,
+geochemistry,missing_values,warning,3344,'AU_PPB' is missing in 96% of records,AU_PPB,
+geochemistry,non_positive_concentration,info,176,CU_PPM: negative values (commonly a below-detection-limit code),CU_PPM,-5.0; -5.0; -5.0; -1.0; -1.0
+geochemistry,outlier_flag,info,7,CU_PPM: robust outliers (|modified z| > 3.5 on log10) flagged for review,CU_PPM,30000.0; 24089.0; 18912.0; 15088.0; 7079.4
+geochemistry,non_positive_concentration,info,187,PB_PPM: negative values (commonly a below-detection-limit code),PB_PPM,-5.0; -2.0; -5.0; -5.0; -5.0
+geochemistry,outlier_flag,info,52,PB_PPM: robust outliers (|modified z| > 3.5 on log10) flagged for review,PB_PPM,28721.0; 6029.0; 5340.0; 3182.0; 3109.0
+geochemistry,non_positive_concentration,info,85,ZN_PPM: negative values (commonly a below-detection-limit code),ZN_PPM,-2.0; -2.0; -2.0; -5.0; -2.0
+geochemistry,outlier_flag,info,9,ZN_PPM: robust outliers (|modified z| > 3.5 on log10) flagged for review,ZN_PPM,92400.0; 40400.0; 33600.0; 9791.0; 6491.0
+geochemistry,non_positive_concentration,info,1589,AG_PPM: negative values (commonly a below-detection-limit code),AG_PPM,-0.1; -0.1; -0.1; -1.0; -1.0
+geochemistry,outlier_flag,info,47,AG_PPM: robust outliers (|modified z| > 3.5 on log10) flagged for review,AG_PPM,236.0; 32.0; 12.0; 10.0; 10.0
+geochemistry,non_positive_concentration,info,22,AU_PPB: negative values (commonly a below-detection-limit code),AU_PPB,-1.0; -1.0; -1.0; -1.0; -1.0
+geochemistry,outlier_flag,info,1,AU_PPB: robust outliers (|modified z| > 3.5 on log10) flagged for review,AU_PPB,38.0
+geochemistry,non_positive_concentration,info,105,CO_PPM: negative values (commonly a below-detection-limit code),CO_PPM,-2.0; -2.0; -5.0; -8.0; -5.0
+geochemistry,outlier_flag,info,8,CO_PPM: robust outliers (|modified z| > 3.5 on log10) flagged for review,CO_PPM,0.3; 0.3; 0.3; 0.3; 0.3
+geochemistry,non_positive_concentration,info,1167,MO_PPM: negative values (commonly a below-detection-limit code),MO_PPM,-3.0; -3.0; -3.0; -3.0; -3.0
+geochemistry,outlier_flag,info,13,MO_PPM: robust outliers (|modified z| > 3.5 on log10) flagged for review,MO_PPM,203.0; 199.0; 185.0; 133.0; 101.0
+geochemistry,non_positive_concentration,info,8,FE2O3_TOTAL_WEIGHT_PERCENT: negative values (commonly a below-detection-limit code),FE2O3_TOTAL_WEIGHT_PERCENT,-0.001; -0.001; -0.001; -0.001; -0.001
+geochemistry,outlier_flag,info,62,FE2O3_TOTAL_WEIGHT_PERCENT: robust outliers (|modified z| > 3.5 on log10) flagged for review,FE2O3_TOTAL_WEIGHT_PERCENT,0.174; 0.162; 0.161; 0.16; 0.148
+gravity_stations,missing_values,warning,27679,'reliability' is missing in 100% of records,reliability,
+gravity_stations,outlier_flag,info,270,geoid_free_air: robust outliers (|modified z| > 3.5) flagged for review,geoid_free_air,869.72; 852.9; 852.89; 849.82; 841.35
+gravity_stations,outlier_flag,info,619,observed_g: robust outliers (|modified z| > 3.5) flagged for review,observed_g,9785645.33; 9785645.22; 9785645.04; 9785644.96; 9785644.82
+magnetics,crs,warning,1,raster file has no usable CRS (GDAL placeholder sphere); the provider's documented CRS EPSG:4283 is assigned,,
+dem,crs,warning,1,raster file has no usable CRS (GDAL placeholder sphere); the provider's documented CRS EPSG:4283 is assigned,,
+province,extent,warning,4,only 24% of the dataset extent overlaps the study area,,
+local_government_areas,extent,warning,4,only 13% of the dataset extent overlaps the study area,,

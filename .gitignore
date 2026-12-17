@@ -1,0 +1,44 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+env/
+build/
+dist/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+coverage.xml
+htmlcov/
+.ipynb_checkpoints/
+
+# Secrets - never commit
+.env
+.env.*
+!.env.example
+config/database.yaml
+*.pem
+*.key
+
+# Large / regenerable data (re-create with scripts/download_datasets.py and scripts/run_pipeline.py)
+data/raw/**
+!data/raw/.gitkeep
+data/staging/**
+!data/staging/.gitkeep
+data/processed/**
+!data/processed/.gitkeep
+data/exports/**
+!data/exports/.gitkeep
+outputs/logs/**
+!outputs/logs/.gitkeep
+
+# OS / editors
+.DS_Store
+.idea/
+.vscode/
+.claude/
+*.zip
+*.part

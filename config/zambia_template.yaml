@@ -1,0 +1,123 @@
+# Zambia adaptation TEMPLATE - Copperbelt Province (Central African Copperbelt).
+#
+# STATUS: template only. This file contains NO Zambian data and the pipeline
+# has NOT been run for Zambia. Every dataset below is a *candidate* source:
+#   verified: false   -> access, licence, schema and CRS have not been checked
+#                        by this project; check them before use.
+#   kind: local_file  -> place the file you obtained (under its licence) at
+#                        `path`, then edit `field_map` to the real column names.
+# Datasets that are not present make the run stop at step 03 with a clear
+# "Local dataset ... not found" message; nothing is invented to fill the gap.
+# See docs/zambia_adaptation.md for the full adaptation procedure.
+
+region:
+  id: zambia_copperbelt
+  name: Copperbelt Province, Zambia (template)
+  country: Zambia
+  status: template
+  bbox: [26.8, -13.6, 29.0, -12.0]   # west, south, east, north (WGS 84 lon/lat) - approximate province extent
+  source_crs: EPSG:4326                # most global/open datasets are WGS 84; national data may use Arc 1950
+  projected_crs: EPSG:32735            # WGS 84 / UTM zone 35S (covers ~24-30 E). Arc 1950 / UTM 35S is EPSG:20935.
+
+datasets:
+  geology:
+    title: Geological map polygons (national 1:1M or 1:100k sheets)
+    data_type: geological
+    kind: local_file
+    path: data/raw/zambia_copperbelt/geology/geology.gpkg
+    url: https://www.mmmd.gov.zm/   # Ministry of Mines and Minerals Development - Geological Survey Department (GSD)
+    provider: Geological Survey Department, Zambia (candidate)
+    licence: To be confirmed with the provider
+    verified: false
+    target_table: geological_units
+    field_map: {source_feature_id: OBJECTID, unit_name: UNIT_NAME, rock_type: ROCK_TYPE, lithology: LITHOLOGY,
+                age: AGE}
+    required: [unit_name]
+
+  faults:
+    title: Mapped faults and lineaments
+    data_type: geological
+    kind: local_file
+    path: data/raw/zambia_copperbelt/faults/faults.gpkg
+    url: https://www.mmmd.gov.zm/
+    provider: Geological Survey Department, Zambia (candidate)
+    licence: To be confirmed with the provider
+    verified: false
+    target_table: geological_structures
+    field_map: {name: NAME, structure_type: TYPE}
+
+  mineral_occurrences:
+    title: Mineral occurrences (USGS Mineral Resources Data System, global)
+    data_type: mineral_occurrence
+    kind: local_file
+    path: data/raw/zambia_copperbelt/mineral_occurrences/mrds_zambia.csv
+    url: https://mrdata.usgs.gov/mrds/
+    provider: U.S. Geological Survey (candidate)
+    licence: USGS data are generally public domain - confirm on download
+    verified: false
+    target_table: mineral_occurrences
+    field_map: {source_site_id: dep_id, name: site_name, main_commodity: commod1, site_type: dev_stat}
+    required: [source_site_id]
+
+  geochemistry:
+    title: Surface geochemistry (no open national dataset identified)
+    data_type: geochemical
+    kind: local_file
+    path: data/raw/zambia_copperbelt/geochemistry/samples.csv
+    url: https://www.mmmd.gov.zm/
+    provider: To be identified (GSD, company open-file reports, or own sampling)
+    licence: To be confirmed
+    verified: false
+    target_table: geochemical_samples
+    field_map: {sample_id: SAMPLE_ID, sample_type: SAMPLE_TYPE}
+    analytes:
+      CU_PPM: {element: Cu, unit: ppm}
+      CO_PPM: {element: Co, unit: ppm}
+    required: [sample_id]
+
+  magnetics:
+    title: Total magnetic intensity (global EMAG2v3 2 arc-minute grid as a coarse stand-in)
+    data_type: geophysical
+    kind: local_file
+    path: data/raw/zambia_copperbelt/magnetics/emag2_subset.tif
+    url: https://www.ncei.noaa.gov/products/earth-magnetic-model-anomaly-grid-2
+    provider: NOAA NCEI (candidate)
+    licence: Public domain (NOAA) - confirm on download
+    verified: false
+    target_table: raster_layers
+    unit: nT
+
+  dem:
+    title: Elevation (Copernicus DEM GLO-30)
+    data_type: elevation
+    kind: local_file
+    path: data/raw/zambia_copperbelt/dem/copernicus_dem.tif
+    url: https://dataspace.copernicus.eu/explore-data/data-collections/copernicus-contributing-missions/collections-description/COP-DEM
+    provider: European Space Agency / Copernicus (candidate)
+    licence: Copernicus DEM licence (free use with attribution) - confirm
+    verified: false
+    target_table: raster_layers
+    unit: m
+
+  admin_boundaries:
+    title: Administrative boundaries (geoBoundaries ADM1/ADM2)
+    data_type: geographic
+    kind: local_file
+    path: data/raw/zambia_copperbelt/admin_boundaries/geoBoundaries-ZMB-ADM2.geojson
+    url: https://www.geoboundaries.org/
+    provider: geoBoundaries (William & Mary geoLab) (candidate)
+    licence: CC BY 4.0 for most ADM levels - confirm per file
+    verified: false
+    target_table: geographic_boundaries
+    field_map: {name: shapeName, boundary_type: shapeType}
+
+integration:
+  base: geochemistry
+  point_in_polygon: [geology]
+  nearest_line: [faults]
+  nearest_point:
+    mineral_occurrences: {max_distance_m: 20000}
+  raster_sample: [magnetics, dem]
+
+attribution: >-
+  Template only - replace with the attribution required by each dataset's licence.

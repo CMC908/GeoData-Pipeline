@@ -1,0 +1,10 @@
+dataset,total_records,valid_records,invalid_records,missing_values_total,duplicate_records,geometry_errors,crs_problems,flagged_outliers,warnings,errors
+geology,44489,44489,0,0,0,108,0,0,1,0
+faults,56529,56529,0,53654,0,13,0,0,2,0
+mineral_occurrences,2520,2520,0,5,0,0,0,0,0,0
+geochemistry,3493,3493,0,9742,0,0,0,161,3,0
+gravity_stations,27679,27679,0,27679,0,0,0,889,1,0
+magnetics,518241,518241,0,0,0,0,1,0,1,0
+dem,186913,186913,0,0,0,0,1,0,1,0
+province,4,4,0,0,0,0,0,0,1,0
+local_government_areas,4,4,0,0,0,0,0,0,1,0

@@ -1,0 +1,21 @@
+# Reference only: the pipeline reads the connection from environment variables
+# (GEODATA_DATABASE_URL, or PGHOST/PGPORT/PGDATABASE/PGUSER/PGPASSWORD; see .env.example)
+# so that no password is ever stored in a configuration file under version control.
+# This file documents the settings and their defaults; copy the values into .env.
+connection:
+  host: localhost          # PGHOST   (docker compose: "db")
+  port: 5432               # PGPORT
+  database: geodata        # PGDATABASE
+  user: geodata            # PGUSER
+  password: <set PGPASSWORD in .env - never here>
+  sslmode: prefer          # append ?sslmode=require to GEODATA_DATABASE_URL for remote servers
+schema: geodata            # all tables live in this schema (see sql/schema.sql)
+pool:
+  statement_timeout_ms: 30000     # dashboard / ad-hoc queries
+  load_statement_timeout_ms: 600000
+readonly_role_example: |
+  -- Optional: a read-only role for the dashboard's Database Explorer
+  CREATE ROLE geodata_reader LOGIN PASSWORD '<choose>';
+  GRANT CONNECT ON DATABASE geodata TO geodata_reader;
+  GRANT USAGE ON SCHEMA geodata TO geodata_reader;
+  GRANT SELECT ON ALL TABLES IN SCHEMA geodata TO geodata_reader;

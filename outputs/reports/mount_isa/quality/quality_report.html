@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Data quality report - Mount Isa - Cloncurry corridor, Queensland, Australia</title>
+<style>
+body{font-family:system-ui,-apple-system,Segoe UI,sans-serif;margin:2rem;color:#1f2933;max-width:1100px}
+h1{font-size:1.5rem} h2{font-size:1.15rem;margin-top:2rem;border-bottom:1px solid #d9e2ec;padding-bottom:.3rem}
+table{border-collapse:collapse;width:100%;font-size:.88rem;margin:.5rem 0}
+th,td{border:1px solid #d9e2ec;padding:.35rem .5rem;text-align:left;vertical-align:top}
+th{background:#f0f4f8} td.n{text-align:right;font-variant-numeric:tabular-nums}
+.error{color:#b42318;font-weight:600}.warning{color:#b54708}.info{color:#475467}
+.note{background:#f0f4f8;padding:.6rem .8rem;border-left:3px solid #627d98;font-size:.9rem}
+</style></head><body>
+<h1>Data quality report - Mount Isa - Cloncurry corridor, Queensland, Australia</h1>
+<p>Generated 2026-12-17T08:59:14+00:00 · run 318b6e228d574c8a80f4c56f36d357b6</p>
+<p class="note">Records are never deleted by validation. Outliers are <b>flagged for review</b>: geochemical
+anomalies can be scientifically important. "Invalid" records fail a required-field, coordinate or geometry check.</p>
+<h2>Summary</h2>
+<table><tr><th>Dataset</th><th>Total</th><th>Valid</th><th>Invalid</th><th>Missing values</th><th>Duplicates</th>
+<th>Geometry errors</th><th>CRS problems</th><th>Flagged outliers</th><th>Warnings</th></tr>
+<tr><td>geology</td><td class="n">44489</td>
+<td class="n">44489</td><td class="n">0</td>
+<td class="n">0</td><td class="n">0</td>
+<td class="n">108</td><td class="n">0</td>
+<td class="n">0</td><td class="n">1</td></tr><tr><td>faults</td><td class="n">56529</td>
+<td class="n">56529</td><td class="n">0</td>
+<td class="n">53654</td><td class="n">0</td>
+<td class="n">13</td><td class="n">0</td>
+<td class="n">0</td><td class="n">2</td></tr><tr><td>mineral_occurrences</td><td class="n">2520</td>
+<td class="n">2520</td><td class="n">0</td>
+<td class="n">5</td><td class="n">0</td>
+<td class="n">0</td><td class="n">0</td>
+<td class="n">0</td><td class="n">0</td></tr><tr><td>geochemistry</td><td class="n">3493</td>
+<td class="n">3493</td><td class="n">0</td>
+<td class="n">9742</td><td class="n">0</td>
+<td class="n">0</td><td class="n">0</td>
+<td class="n">161</td><td class="n">3</td></tr><tr><td>gravity_stations</td><td class="n">27679</td>
+<td class="n">27679</td><td class="n">0</td>
+<td class="n">27679</td><td class="n">0</td>
+<td class="n">0</td><td class="n">0</td>
+<td class="n">889</td><td class="n">1</td></tr><tr><td>magnetics</td><td class="n">518241</td>
+<td class="n">518241</td><td class="n">0</td>
+<td class="n">0</td><td class="n">0</td>
+<td class="n">0</td><td class="n">1</td>
+<td class="n">0</td><td class="n">1</td></tr><tr><td>dem</td><td class="n">186913</td>
+<td class="n">186913</td><td class="n">0</td>
+<td class="n">0</td><td class="n">0</td>
+<td class="n">0</td><td class="n">1</td>
+<td class="n">0</td><td class="n">1</td></tr><tr><td>province</td><td class="n">4</td>
+<td class="n">4</td><td class="n">0</td>
+<td class="n">0</td><td class="n">0</td>
+<td class="n">0</td><td class="n">0</td>
+<td class="n">0</td><td class="n">1</td></tr><tr><td>local_government_areas</td><td class="n">4</td>
+<td class="n">4</td><td class="n">0</td>
+<td class="n">0</td><td class="n">0</td>
+<td class="n">0</td><td class="n">0</td>
+<td class="n">0</td><td class="n">1</td></tr>
+</table>
+
+<h2>geology</h2>
+
+<table><tr><th>Check</th><th>Severity</th><th>Column</th><th>Count</th><th>Message</th><th>Examples</th></tr>
+<tr><td>invalid_geometry</td><td class="warning">warning</td>
+<td></td><td class="n">108</td><td>geometry is not OGC-valid (will be repaired with make_valid)</td>
+<td>Self-intersection[139.570699191528 -20.5786755556821], Self-intersection[139.664010375 -20.6026401249999], Self-intersection[139.677148341199 -20.5329377377247], Self-intersection[139.502740041429 -20.4967326825481], Self-intersection[139.863227872679 -20.5141753793104]</td></tr>
+</table>
+<details><summary>Missing values per field</summary><table><tr><th>Field</th><th>Missing</th></tr>
+<tr><td>source_feature_id</td><td class="n">0</td></tr><tr><td>unit_name</td><td class="n">0</td></tr><tr><td>rock_type</td><td class="n">0</td></tr><tr><td>lithology</td><td class="n">0</td></tr><tr><td>dominant_rock</td><td class="n">0</td></tr><tr><td>age</td><td class="n">0</td></tr><tr><td>map_symbol</td><td class="n">0</td></tr>
+</table></details>
+
+<h2>faults</h2>
+
+<table><tr><th>Check</th><th>Severity</th><th>Column</th><th>Count</th><th>Message</th><th>Examples</th></tr>
+<tr><td>missing_values</td><td class="warning">warning</td>
+<td>name</td><td class="n">53370</td><td>&#39;name&#39; is missing in 94% of records</td>
+<td></td></tr><tr><td>invalid_geometry</td><td class="warning">warning</td>
+<td></td><td class="n">13</td><td>geometry is not OGC-valid (will be repaired with make_valid)</td>
+<td>Too few points in geometry component[139.7355 -20.22205], Too few points in geometry component[140.74188 -21.24466], Too few points in geometry component[140.58564 -20.76351], Too few points in geometry component[140.6972 -20.70406], Too few points in geometry component[140.69675 -20.6985]</td></tr>
+</table>
+<details><summary>Missing values per field</summary><table><tr><th>Field</th><th>Missing</th></tr>
+<tr><td>source_feature_id</td><td class="n">0</td></tr><tr><td>name</td><td class="n">53370</td></tr><tr><td>structure_type</td><td class="n">0</td></tr><tr><td>description</td><td class="n">0</td></tr><tr><td>mapping_scale</td><td class="n">284</td></tr>
+</table></details>
+
+<h2>mineral_occurrences</h2>
+
+<table><tr><th>Check</th><th>Severity</th><th>Column</th><th>Count</th><th>Message</th><th>Examples</th></tr>
+<tr><td colspan="6">No issues found.</td></tr>
+</table>
+<details><summary>Missing values per field</summary><table><tr><th>Field</th><th>Missing</th></tr>
+<tr><td>source_site_id</td><td class="n">0</td></tr><tr><td>name</td><td class="n">0</td></tr><tr><td>main_commodity</td><td class="n">0</td></tr><tr><td>commodities</td><td class="n">0</td></tr><tr><td>site_type</td><td class="n">0</td></tr><tr><td>mine_status</td><td class="n">0</td></tr><tr><td>size</td><td class="n">4</td></tr><tr><td>location_method</td><td class="n">0</td></tr><tr><td>location_accuracy</td><td class="n">1</td></tr>
+</table></details>
+
+<h2>geochemistry</h2>
+
+<table><tr><th>Check</th><th>Severity</th><th>Column</th><th>Count</th><th>Message</th><th>Examples</th></tr>
+<tr><td>missing_values</td><td class="warning">warning</td>
+<td>top_depth_m</td><td class="n">2416</td><td>&#39;top_depth_m&#39; is missing in 69% of records</td>
+<td></td></tr><tr><td>missing_values</td><td class="warning">warning</td>
+<td>base_depth_m</td><td class="n">2416</td><td>&#39;base_depth_m&#39; is missing in 69% of records</td>
+<td></td></tr><tr><td>missing_values</td><td class="warning">warning</td>
+<td>AU_PPB</td><td class="n">3344</td><td>&#39;AU_PPB&#39; is missing in 96% of records</td>
+<td></td></tr><tr><td>non_positive_concentration</td><td class="info">info</td>
+<td>CU_PPM</td><td class="n">176</td><td>CU_PPM: negative values (commonly a below-detection-limit code)</td>
+<td>-5.0, -5.0, -5.0, -1.0, -1.0</td></tr><tr><td>outlier_flag</td><td class="info">info</td>
+<td>CU_PPM</td><td class="n">7</td><td>CU_PPM: robust outliers (|modified z| &gt; 3.5 on log10) flagged for review</td>
+<td>30000.0, 24089.0, 18912.0, 15088.0, 7079.4</td></tr><tr><td>non_positive_concentration</td><td class="info">info</td>
+<td>PB_PPM</td><td class="n">187</td><td>PB_PPM: negative values (commonly a below-detection-limit code)</td>
+<td>-5.0, -2.0, -5.0, -5.0, -5.0</td></tr><tr><td>outlier_flag</td><td class="info">info</td>
+<td>PB_PPM</td><td class="n">52</td><td>PB_PPM: robust outliers (|modified z| &gt; 3.5 on log10) flagged for review</td>
+<td>28721.0, 6029.0, 5340.0, 3182.0, 3109.0</td></tr><tr><td>non_positive_concentration</td><td class="info">info</td>
+<td>ZN_PPM</td><td class="n">85</td><td>ZN_PPM: negative values (commonly a below-detection-limit code)</td>
+<td>-2.0, -2.0, -2.0, -5.0, -2.0</td></tr><tr><td>outlier_flag</td><td class="info">info</td>
+<td>ZN_PPM</td><td class="n">9</td><td>ZN_PPM: robust outliers (|modified z| &gt; 3.5 on log10) flagged for review</td>
+<td>92400.0, 40400.0, 33600.0, 9791.0, 6491.0</td></tr><tr><td>non_positive_concentration</td><td class="info">info</td>
+<td>AG_PPM</td><td class="n">1589</td><td>AG_PPM: negative values (commonly a below-detection-limit code)</td>
+<td>-0.1, -0.1, -0.1, -1.0, -1.0</td></tr><tr><td>outlier_flag</td><td class="info">info</td>
+<td>AG_PPM</td><td class="n">47</td><td>AG_PPM: robust outliers (|modified z| &gt; 3.5 on log10) flagged for review</td>
+<td>236.0, 32.0, 12.0, 10.0, 10.0</td></tr><tr><td>non_positive_concentration</td><td class="info">info</td>
+<td>AU_PPB</td><td class="n">22</td><td>AU_PPB: negative values (commonly a below-detection-limit code)</td>
+<td>-1.0, -1.0, -1.0, -1.0, -1.0</td></tr><tr><td>outlier_flag</td><td class="info">info</td>
+<td>AU_PPB</td><td class="n">1</td><td>AU_PPB: robust outliers (|modified z| &gt; 3.5 on log10) flagged for review</td>
+<td>38.0</td></tr><tr><td>non_positive_concentration</td><td class="info">info</td>
+<td>CO_PPM</td><td class="n">105</td><td>CO_PPM: negative values (commonly a below-detection-limit code)</td>
+<td>-2.0, -2.0, -5.0, -8.0, -5.0</td></tr><tr><td>outlier_flag</td><td class="info">info</td>
+<td>CO_PPM</td><td class="n">8</td><td>CO_PPM: robust outliers (|modified z| &gt; 3.5 on log10) flagged for review</td>
+<td>0.3, 0.3, 0.3, 0.3, 0.3</td></tr><tr><td>non_positive_concentration</td><td class="info">info</td>
+<td>MO_PPM</td><td class="n">1167</td><td>MO_PPM: negative values (commonly a below-detection-limit code)</td>
+<td>-3.0, -3.0, -3.0, -3.0, -3.0</td></tr><tr><td>outlier_flag</td><td class="info">info</td>
+<td>MO_PPM</td><td class="n">13</td><td>MO_PPM: robust outliers (|modified z| &gt; 3.5 on log10) flagged for review</td>
+<td>203.0, 199.0, 185.0, 133.0, 101.0</td></tr><tr><td>non_positive_concentration</td><td class="info">info</td>
+<td>FE2O3_TOTAL_WEIGHT_PERCENT</td><td class="n">8</td><td>FE2O3_TOTAL_WEIGHT_PERCENT: negative values (commonly a below-detection-limit code)</td>
+<td>-0.001, -0.001, -0.001, -0.001, -0.001</td></tr><tr><td>outlier_flag</td><td class="info">info</td>
+<td>FE2O3_TOTAL_WEIGHT_PERCENT</td><td class="n">62</td><td>FE2O3_TOTAL_WEIGHT_PERCENT: robust outliers (|modified z| &gt; 3.5 on log10) flagged for review</td>
+<td>0.174, 0.162, 0.161, 0.16, 0.148</td></tr>
+</table>
+<details><summary>Missing values per field</summary><table><tr><th>Field</th><th>Missing</th></tr>
+<tr><td>sample_id</td><td class="n">0</td></tr><tr><td>site_id</td><td class="n">0</td></tr><tr><td>sample_type</td><td class="n">0</td></tr><tr><td>material_class</td><td class="n">0</td></tr><tr><td>group_type</td><td class="n">1</td></tr><tr><td>lithology</td><td class="n">186</td></tr><tr><td>analysis_date</td><td class="n">0</td></tr><tr><td>top_depth_m</td><td class="n">2416</td></tr><tr><td>base_depth_m</td><td class="n">2416</td></tr><tr><td>CU_PPM</td><td class="n">35</td></tr><tr><td>PB_PPM</td><td class="n">73</td></tr><tr><td>ZN_PPM</td><td class="n">42</td></tr><tr><td>AG_PPM</td><td class="n">651</td></tr><tr><td>AU_PPB</td><td class="n">3344</td></tr><tr><td>CO_PPM</td><td class="n">269</td></tr><tr><td>MO_PPM</td><td class="n">266</td></tr><tr><td>FE2O3_TOTAL_WEIGHT_PERCENT</td><td class="n">43</td></tr>
+</table></details>
+
+<h2>gravity_stations</h2>
+
+<table><tr><th>Check</th><th>Severity</th><th>Column</th><th>Count</th><th>Message</th><th>Examples</th></tr>
+<tr><td>missing_values</td><td class="warning">warning</td>
+<td>reliability</td><td class="n">27679</td><td>&#39;reliability&#39; is missing in 100% of records</td>
+<td></td></tr><tr><td>outlier_flag</td><td class="info">info</td>
+<td>geoid_free_air</td><td class="n">270</td><td>geoid_free_air: robust outliers (|modified z| &gt; 3.5) flagged for review</td>
+<td>869.72, 852.9, 852.89, 849.82, 841.35</td></tr><tr><td>outlier_flag</td><td class="info">info</td>
+<td>observed_g</td><td class="n">619</td><td>observed_g: robust outliers (|modified z| &gt; 3.5) flagged for review</td>
+<td>9785645.33, 9785645.22, 9785645.04, 9785644.96, 9785644.82</td></tr>
+</table>
+<details><summary>Missing values per field</summary><table><tr><th>Field</th><th>Missing</th></tr>
+<tr><td>station_id</td><td class="n">0</td></tr><tr><td>survey_number</td><td class="n">0</td></tr><tr><td>elevation_m</td><td class="n">0</td></tr><tr><td>reliability</td><td class="n">27679</td></tr><tr><td>bouguer</td><td class="n">0</td></tr><tr><td>geoid_free_air</td><td class="n">0</td></tr><tr><td>observed_g</td><td class="n">0</td></tr>
+</table></details>
+
+<h2>magnetics</h2>
+<p class="warning">CRS: raster file has no usable CRS (GDAL placeholder sphere); the provider&#39;s documented CRS EPSG:4283 is assigned</p>
+<table><tr><th>Check</th><th>Severity</th><th>Column</th><th>Count</th><th>Message</th><th>Examples</th></tr>
+<tr><td>crs</td><td class="warning">warning</td>
+<td></td><td class="n">1</td><td>raster file has no usable CRS (GDAL placeholder sphere); the provider&#39;s documented CRS EPSG:4283 is assigned</td>
+<td></td></tr>
+</table>
+<details><summary>Missing values per field</summary><table><tr><th>Field</th><th>Missing</th></tr>
+
+</table></details>
+
+<h2>dem</h2>
+<p class="warning">CRS: raster file has no usable CRS (GDAL placeholder sphere); the provider&#39;s documented CRS EPSG:4283 is assigned</p>
+<table><tr><th>Check</th><th>Severity</th><th>Column</th><th>Count</th><th>Message</th><th>Examples</th></tr>
+<tr><td>crs</td><td class="warning">warning</td>
+<td></td><td class="n">1</td><td>raster file has no usable CRS (GDAL placeholder sphere); the provider&#39;s documented CRS EPSG:4283 is assigned</td>
+<td></td></tr>
+</table>
+<details><summary>Missing values per field</summary><table><tr><th>Field</th><th>Missing</th></tr>
+
+</table></details>
+
+<h2>province</h2>
+
+<table><tr><th>Check</th><th>Severity</th><th>Column</th><th>Count</th><th>Message</th><th>Examples</th></tr>
+<tr><td>extent</td><td class="warning">warning</td>
+<td></td><td class="n">4</td><td>only 24% of the dataset extent overlaps the study area</td>
+<td></td></tr>
+</table>
+<details><summary>Missing values per field</summary><table><tr><th>Field</th><th>Missing</th></tr>
+<tr><td>name</td><td class="n">0</td></tr><tr><td>boundary_type</td><td class="n">0</td></tr><tr><td>age</td><td class="n">0</td></tr>
+</table></details>
+
+<h2>local_government_areas</h2>
+
+<table><tr><th>Check</th><th>Severity</th><th>Column</th><th>Count</th><th>Message</th><th>Examples</th></tr>
+<tr><td>extent</td><td class="warning">warning</td>
+<td></td><td class="n">4</td><td>only 13% of the dataset extent overlaps the study area</td>
+<td></td></tr>
+</table>
+<details><summary>Missing values per field</summary><table><tr><th>Field</th><th>Missing</th></tr>
+<tr><td>name</td><td class="n">0</td></tr><tr><td>boundary_type</td><td class="n">0</td></tr><tr><td>lga_code</td><td class="n">0</td></tr>
+</table></details>
+
+</body></html>

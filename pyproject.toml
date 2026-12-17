@@ -1,0 +1,56 @@
+[build-system]
+requires = ["setuptools>=69", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "geodata-pipeline"
+version = "1.0.0"
+description = "Automated geospatial data engineering and scientific data integration platform"
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+dynamic = ["dependencies"]
+
+[tool.setuptools.dynamic]
+dependencies = { file = ["requirements.txt"] }
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src", "."]
+addopts = "-ra --strict-markers"
+markers = [
+    "integration: needs PostgreSQL/PostGIS or real cached data (skipped when unavailable)",
+    "slow: end-to-end runs taking more than a few seconds",
+    "performance: performance regression tests on synthetic data",
+]
+filterwarnings = [
+    "ignore:.*missing ScriptRunContext.*",
+    "ignore::DeprecationWarning:pyogrio.*",
+]
+
+[tool.ruff]
+line-length = 120
+target-version = "py311"
+extend-exclude = ["notebooks"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "N", "BLE", "A", "C4", "SIM", "RUF"]
+ignore = ["RUF001", "RUF002", "RUF003", "RUF005", "RUF012", "RUF046", "RUF059", "C416", "SIM108", "B008"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["B017", "N802"]
+"src/geodata_pipeline/app_pages/*" = ["E402"]
+
+[tool.mypy]
+python_version = "3.11"
+ignore_missing_imports = true
+warn_unused_ignores = false
+check_untyped_defs = false
+exclude = ["notebooks/", "tests/"]
+
+[tool.coverage.run]
+source = ["src/geodata_pipeline"]
+omit = ["src/geodata_pipeline/app_pages/*"]

@@ -1,0 +1,55 @@
+# GeoData Pipeline - default configuration (merged under every region file).
+# Paths are relative to the project root. No credentials here: the database
+# connection comes from environment variables (see .env.example).
+
+project:
+  name: GeoData Pipeline
+  version: 1.0.0
+  random_seed: 42
+
+paths:
+  raw: data/raw
+  staging: data/staging
+  processed: data/processed
+  exports: data/exports
+  samples: data/samples
+  outputs: outputs
+  logs: outputs/logs
+  reports: outputs/reports
+  maps: outputs/maps
+  benchmarks: outputs/benchmarks
+
+download:
+  timeout_s: 120
+  max_retries: 5
+  backoff_base_s: 2.0
+  backoff_max_s: 60.0
+  # Pause between paged requests to the same provider (politeness / rate limits).
+  page_delay_s: 0.25
+  user_agent: GeoDataPipeline/1.0 (open-source research software)
+  arcgis_page_size: 1000
+  wfs_page_size: 2000
+
+# Canonical storage CRS. All geometries in the database are stored in WGS 84
+# lon/lat; distances and areas are computed in the region's projected CRS (or
+# as PostGIS geography, i.e. on the ellipsoid) - never from raw degrees.
+storage_crs: EPSG:4326
+
+validation:
+  # Robust outlier flagging (median absolute deviation on log10 values for
+  # positive skewed measurements). Values are FLAGGED, never deleted.
+  outlier_mad_threshold: 3.5
+  # Spatial duplicate tolerance in metres (same location, same identifier).
+  spatial_duplicate_tolerance_m: 1.0
+  max_missing_fraction_warning: 0.5
+
+database:
+  schema: geodata
+  statement_timeout_ms: 30000
+  readonly_row_limit: 1000
+  copy_batch_rows: 50000
+
+pipeline:
+  max_step_retries: 2
+  retry_backoff_s: 2.0
+  incremental: true

@@ -1,0 +1,49 @@
+# GeoData Pipeline: app (Streamlit + pipeline) and PostGIS.
+#   cp .env.example .env    # set POSTGRES_PASSWORD / PGPASSWORD
+#   docker compose up -d --build
+#   docker compose run --rm app python scripts/initialize_database.py
+#   docker compose run --rm app python scripts/run_pipeline.py
+# The database is reachable only on the internal network (no published port).
+services:
+  db:
+    image: postgis/postgis:17-3.5
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-geodata}
+      POSTGRES_USER: ${POSTGRES_USER:-geodata}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    networks: [internal]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+    # no "ports:" - the database is not exposed outside the compose network
+
+  app:
+    build: .
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      PGHOST: db
+      PGPORT: "5432"
+      PGDATABASE: ${POSTGRES_DB:-geodata}
+      PGUSER: ${POSTGRES_USER:-geodata}
+      PGPASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env}
+    volumes:
+      - ./data:/app/data
+      - ./outputs:/app/outputs
+    ports:
+      - "127.0.0.1:8501:8501"   # dashboard on this machine only
+    networks: [internal, default]
+
+volumes:
+  pgdata:
+
+networks:
+  internal:
+    internal: true

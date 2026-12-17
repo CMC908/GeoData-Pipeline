@@ -1,0 +1,745 @@
+{
+  "title": "Mount Isa - Cloncurry corridor, Queensland, Australia",
+  "generated_utc": "2026-12-17T08:59:14+00:00",
+  "run_id": "318b6e228d574c8a80f4c56f36d357b6",
+  "datasets": [
+    {
+      "dataset": "geology",
+      "total_records": 44489,
+      "valid_records": 44489,
+      "invalid_records": 0,
+      "missing_values_total": 0,
+      "duplicate_records": 0,
+      "geometry_errors": 108,
+      "crs_problems": 0,
+      "flagged_outliers": 0,
+      "warnings": 1,
+      "errors": 0,
+      "missing_values": {
+        "source_feature_id": 0,
+        "unit_name": 0,
+        "rock_type": 0,
+        "lithology": 0,
+        "dominant_rock": 0,
+        "age": 0,
+        "map_symbol": 0
+      },
+      "crs_problem_details": [],
+      "warning_messages": [
+        "invalid_geometry: geometry is not OGC-valid (will be repaired with make_valid)"
+      ],
+      "error_messages": [],
+      "issues": [
+        {
+          "check": "invalid_geometry",
+          "severity": "warning",
+          "count": 108,
+          "message": "geometry is not OGC-valid (will be repaired with make_valid)",
+          "column": null,
+          "examples": [
+            "Self-intersection[139.570699191528 -20.5786755556821]",
+            "Self-intersection[139.664010375 -20.6026401249999]",
+            "Self-intersection[139.677148341199 -20.5329377377247]",
+            "Self-intersection[139.502740041429 -20.4967326825481]",
+            "Self-intersection[139.863227872679 -20.5141753793104]",
+            "Self-intersection[139.097290445828 -20.3107841165629]",
+            "Self-intersection[139.53799004696 -20.274952297915]",
+            "Too few points in geometry component[139.7355 -20.22205]",
+            "Self-intersection[139.682872252664 -20.2350919888382]",
+            "Self-intersection[139.158544717522 -20.3408597754091]"
+          ]
+        }
+      ],
+      "extra": {
+        "extent_overlap_fraction": 0.6141,
+        "extent": [
+          138.74594,
+          -21.80582,
+          141.0702,
+          -19.54288
+        ]
+      }
+    },
+    {
+      "dataset": "faults",
+      "total_records": 56529,
+      "valid_records": 56529,
+      "invalid_records": 0,
+      "missing_values_total": 53654,
+      "duplicate_records": 0,
+      "geometry_errors": 13,
+      "crs_problems": 0,
+      "flagged_outliers": 0,
+      "warnings": 2,
+      "errors": 0,
+      "missing_values": {
+        "source_feature_id": 0,
+        "name": 53370,
+        "structure_type": 0,
+        "description": 0,
+        "mapping_scale": 284
+      },
+      "crs_problem_details": [],
+      "warning_messages": [
+        "missing_values: 'name' is missing in 94% of records",
+        "invalid_geometry: geometry is not OGC-valid (will be repaired with make_valid)"
+      ],
+      "error_messages": [],
+      "issues": [
+        {
+          "check": "missing_values",
+          "severity": "warning",
+          "count": 53370,
+          "message": "'name' is missing in 94% of records",
+          "column": "name",
+          "examples": []
+        },
+        {
+          "check": "invalid_geometry",
+          "severity": "warning",
+          "count": 13,
+          "message": "geometry is not OGC-valid (will be repaired with make_valid)",
+          "column": null,
+          "examples": [
+            "Too few points in geometry component[139.7355 -20.22205]",
+            "Too few points in geometry component[140.74188 -21.24466]",
+            "Too few points in geometry component[140.58564 -20.76351]",
+            "Too few points in geometry component[140.6972 -20.70406]",
+            "Too few points in geometry component[140.69675 -20.6985]",
+            "Too few points in geometry component[140.58564 -20.76351]",
+            "Too few points in geometry component[140.57271 -20.74229]",
+            "Too few points in geometry component[140.59062 -20.7104]",
+            "Too few points in geometry component[140.59062 -20.7104]",
+            "Too few points in geometry component[140.59062 -20.7104]"
+          ]
+        }
+      ],
+      "extra": {
+        "extent_overlap_fraction": 0.8892,
+        "extent": [
+          138.98671,
+          -21.56674,
+          140.93275,
+          -19.70017
+        ]
+      }
+    },
+    {
+      "dataset": "mineral_occurrences",
+      "total_records": 2520,
+      "valid_records": 2520,
+      "invalid_records": 0,
+      "missing_values_total": 5,
+      "duplicate_records": 0,
+      "geometry_errors": 0,
+      "crs_problems": 0,
+      "flagged_outliers": 0,
+      "warnings": 0,
+      "errors": 0,
+      "missing_values": {
+        "source_site_id": 0,
+        "name": 0,
+        "main_commodity": 0,
+        "commodities": 0,
+        "site_type": 0,
+        "mine_status": 0,
+        "size": 4,
+        "location_method": 0,
+        "location_accuracy": 1
+      },
+      "crs_problem_details": [],
+      "warning_messages": [],
+      "error_messages": [],
+      "issues": [],
+      "extra": {
+        "extent_overlap_fraction": 1.0,
+        "extent": [
+          139.09922,
+          -21.48774,
+          140.89576,
+          -19.80019
+        ]
+      }
+    },
+    {
+      "dataset": "geochemistry",
+      "total_records": 3493,
+      "valid_records": 3493,
+      "invalid_records": 0,
+      "missing_values_total": 9742,
+      "duplicate_records": 0,
+      "geometry_errors": 0,
+      "crs_problems": 0,
+      "flagged_outliers": 161,
+      "warnings": 3,
+      "errors": 0,
+      "missing_values": {
+        "sample_id": 0,
+        "site_id": 0,
+        "sample_type": 0,
+        "material_class": 0,
+        "group_type": 1,
+        "lithology": 186,
+        "analysis_date": 0,
+        "top_depth_m": 2416,
+        "base_depth_m": 2416,
+        "CU_PPM": 35,
+        "PB_PPM": 73,
+        "ZN_PPM": 42,
+        "AG_PPM": 651,
+        "AU_PPB": 3344,
+        "CO_PPM": 269,
+        "MO_PPM": 266,
+        "FE2O3_TOTAL_WEIGHT_PERCENT": 43
+      },
+      "crs_problem_details": [],
+      "warning_messages": [
+        "missing_values: 'top_depth_m' is missing in 69% of records",
+        "missing_values: 'base_depth_m' is missing in 69% of records",
+        "missing_values: 'AU_PPB' is missing in 96% of records"
+      ],
+      "error_messages": [],
+      "issues": [
+        {
+          "check": "missing_values",
+          "severity": "warning",
+          "count": 2416,
+          "message": "'top_depth_m' is missing in 69% of records",
+          "column": "top_depth_m",
+          "examples": []
+        },
+        {
+          "check": "missing_values",
+          "severity": "warning",
+          "count": 2416,
+          "message": "'base_depth_m' is missing in 69% of records",
+          "column": "base_depth_m",
+          "examples": []
+        },
+        {
+          "check": "missing_values",
+          "severity": "warning",
+          "count": 3344,
+          "message": "'AU_PPB' is missing in 96% of records",
+          "column": "AU_PPB",
+          "examples": []
+        },
+        {
+          "check": "non_positive_concentration",
+          "severity": "info",
+          "count": 176,
+          "message": "CU_PPM: negative values (commonly a below-detection-limit code)",
+          "column": "CU_PPM",
+          "examples": [
+            -5.0,
+            -5.0,
+            -5.0,
+            -1.0,
+            -1.0
+          ]
+        },
+        {
+          "check": "outlier_flag",
+          "severity": "info",
+          "count": 7,
+          "message": "CU_PPM: robust outliers (|modified z| > 3.5 on log10) flagged for review",
+          "column": "CU_PPM",
+          "examples": [
+            30000.0,
+            24089.0,
+            18912.0,
+            15088.0,
+            7079.4
+          ]
+        },
+        {
+          "check": "non_positive_concentration",
+          "severity": "info",
+          "count": 187,
+          "message": "PB_PPM: negative values (commonly a below-detection-limit code)",
+          "column": "PB_PPM",
+          "examples": [
+            -5.0,
+            -2.0,
+            -5.0,
+            -5.0,
+            -5.0
+          ]
+        },
+        {
+          "check": "outlier_flag",
+          "severity": "info",
+          "count": 52,
+          "message": "PB_PPM: robust outliers (|modified z| > 3.5 on log10) flagged for review",
+          "column": "PB_PPM",
+          "examples": [
+            28721.0,
+            6029.0,
+            5340.0,
+            3182.0,
+            3109.0
+          ]
+        },
+        {
+          "check": "non_positive_concentration",
+          "severity": "info",
+          "count": 85,
+          "message": "ZN_PPM: negative values (commonly a below-detection-limit code)",
+          "column": "ZN_PPM",
+          "examples": [
+            -2.0,
+            -2.0,
+            -2.0,
+            -5.0,
+            -2.0
+          ]
+        },
+        {
+          "check": "outlier_flag",
+          "severity": "info",
+          "count": 9,
+          "message": "ZN_PPM: robust outliers (|modified z| > 3.5 on log10) flagged for review",
+          "column": "ZN_PPM",
+          "examples": [
+            92400.0,
+            40400.0,
+            33600.0,
+            9791.0,
+            6491.0
+          ]
+        },
+        {
+          "check": "non_positive_concentration",
+          "severity": "info",
+          "count": 1589,
+          "message": "AG_PPM: negative values (commonly a below-detection-limit code)",
+          "column": "AG_PPM",
+          "examples": [
+            -0.1,
+            -0.1,
+            -0.1,
+            -1.0,
+            -1.0
+          ]
+        },
+        {
+          "check": "outlier_flag",
+          "severity": "info",
+          "count": 47,
+          "message": "AG_PPM: robust outliers (|modified z| > 3.5 on log10) flagged for review",
+          "column": "AG_PPM",
+          "examples": [
+            236.0,
+            32.0,
+            12.0,
+            10.0,
+            10.0
+          ]
+        },
+        {
+          "check": "non_positive_concentration",
+          "severity": "info",
+          "count": 22,
+          "message": "AU_PPB: negative values (commonly a below-detection-limit code)",
+          "column": "AU_PPB",
+          "examples": [
+            -1.0,
+            -1.0,
+            -1.0,
+            -1.0,
+            -1.0
+          ]
+        },
+        {
+          "check": "outlier_flag",
+          "severity": "info",
+          "count": 1,
+          "message": "AU_PPB: robust outliers (|modified z| > 3.5 on log10) flagged for review",
+          "column": "AU_PPB",
+          "examples": [
+            38.0
+          ]
+        },
+        {
+          "check": "non_positive_concentration",
+          "severity": "info",
+          "count": 105,
+          "message": "CO_PPM: negative values (commonly a below-detection-limit code)",
+          "column": "CO_PPM",
+          "examples": [
+            -2.0,
+            -2.0,
+            -5.0,
+            -8.0,
+            -5.0
+          ]
+        },
+        {
+          "check": "outlier_flag",
+          "severity": "info",
+          "count": 8,
+          "message": "CO_PPM: robust outliers (|modified z| > 3.5 on log10) flagged for review",
+          "column": "CO_PPM",
+          "examples": [
+            0.3,
+            0.3,
+            0.3,
+            0.3,
+            0.3
+          ]
+        },
+        {
+          "check": "non_positive_concentration",
+          "severity": "info",
+          "count": 1167,
+          "message": "MO_PPM: negative values (commonly a below-detection-limit code)",
+          "column": "MO_PPM",
+          "examples": [
+            -3.0,
+            -3.0,
+            -3.0,
+            -3.0,
+            -3.0
+          ]
+        },
+        {
+          "check": "outlier_flag",
+          "severity": "info",
+          "count": 13,
+          "message": "MO_PPM: robust outliers (|modified z| > 3.5 on log10) flagged for review",
+          "column": "MO_PPM",
+          "examples": [
+            203.0,
+            199.0,
+            185.0,
+            133.0,
+            101.0
+          ]
+        },
+        {
+          "check": "non_positive_concentration",
+          "severity": "info",
+          "count": 8,
+          "message": "FE2O3_TOTAL_WEIGHT_PERCENT: negative values (commonly a below-detection-limit code)",
+          "column": "FE2O3_TOTAL_WEIGHT_PERCENT",
+          "examples": [
+            -0.001,
+            -0.001,
+            -0.001,
+            -0.001,
+            -0.001
+          ]
+        },
+        {
+          "check": "outlier_flag",
+          "severity": "info",
+          "count": 62,
+          "message": "FE2O3_TOTAL_WEIGHT_PERCENT: robust outliers (|modified z| > 3.5 on log10) flagged for review",
+          "column": "FE2O3_TOTAL_WEIGHT_PERCENT",
+          "examples": [
+            0.174,
+            0.162,
+            0.161,
+            0.16,
+            0.148
+          ]
+        }
+      ],
+      "extra": {
+        "extent_overlap_fraction": 1.0,
+        "extent": [
+          139.0017,
+          -21.49772,
+          140.89842,
+          -19.80028
+        ]
+      }
+    },
+    {
+      "dataset": "gravity_stations",
+      "total_records": 27679,
+      "valid_records": 27679,
+      "invalid_records": 0,
+      "missing_values_total": 27679,
+      "duplicate_records": 0,
+      "geometry_errors": 0,
+      "crs_problems": 0,
+      "flagged_outliers": 889,
+      "warnings": 1,
+      "errors": 0,
+      "missing_values": {
+        "station_id": 0,
+        "survey_number": 0,
+        "elevation_m": 0,
+        "reliability": 27679,
+        "bouguer": 0,
+        "geoid_free_air": 0,
+        "observed_g": 0
+      },
+      "crs_problem_details": [],
+      "warning_messages": [
+        "missing_values: 'reliability' is missing in 100% of records"
+      ],
+      "error_messages": [],
+      "issues": [
+        {
+          "check": "missing_values",
+          "severity": "warning",
+          "count": 27679,
+          "message": "'reliability' is missing in 100% of records",
+          "column": "reliability",
+          "examples": []
+        },
+        {
+          "check": "outlier_flag",
+          "severity": "info",
+          "count": 270,
+          "message": "geoid_free_air: robust outliers (|modified z| > 3.5) flagged for review",
+          "column": "geoid_free_air",
+          "examples": [
+            869.72,
+            852.9,
+            852.89,
+            849.82,
+            841.35
+          ]
+        },
+        {
+          "check": "outlier_flag",
+          "severity": "info",
+          "count": 619,
+          "message": "observed_g: robust outliers (|modified z| > 3.5) flagged for review",
+          "column": "observed_g",
+          "examples": [
+            9785645.33,
+            9785645.22,
+            9785645.04,
+            9785644.96,
+            9785644.82
+          ]
+        }
+      ],
+      "extra": {
+        "extent_overlap_fraction": 1.0,
+        "extent": [
+          139.0004,
+          -21.5,
+          140.89999,
+          -19.80009
+        ]
+      }
+    },
+    {
+      "dataset": "magnetics",
+      "total_records": 518241,
+      "valid_records": 518241,
+      "invalid_records": 0,
+      "missing_values_total": 0,
+      "duplicate_records": 0,
+      "geometry_errors": 0,
+      "crs_problems": 1,
+      "flagged_outliers": 0,
+      "warnings": 1,
+      "errors": 0,
+      "missing_values": {},
+      "crs_problem_details": [
+        "raster file has no usable CRS (GDAL placeholder sphere); the provider's documented CRS EPSG:4283 is assigned"
+      ],
+      "warning_messages": [
+        "crs: raster file has no usable CRS (GDAL placeholder sphere); the provider's documented CRS EPSG:4283 is assigned"
+      ],
+      "error_messages": [],
+      "issues": [
+        {
+          "check": "crs",
+          "severity": "warning",
+          "count": 1,
+          "message": "raster file has no usable CRS (GDAL placeholder sphere); the provider's documented CRS EPSG:4283 is assigned",
+          "column": null,
+          "examples": []
+        }
+      ],
+      "extra": {
+        "raw_raster": {
+          "width": 761,
+          "height": 681,
+          "crs": "GEOGCS[\"unknown\",DATUM[\"unnamed\",SPHEROID[\"Spheroid\",6371229,298.257222101004]],PRIMEM[\"Greenwich\",0],UNIT[\"degree\",0.0174532925199433,AUTHORITY[\"EPSG\",\"9122\"]],AXIS[\"Latitude\",NORTH],AXIS[\"Longitude\",EAST]]",
+          "placeholder_crs": true,
+          "dtype": "float32",
+          "nodata": -99999.0
+        },
+        "raster": {
+          "crs": "EPSG:4283",
+          "width": 761,
+          "height": 681,
+          "bounds": [
+            138.99866590455864,
+            -21.501088899652782,
+            140.90108980455864,
+            -19.79865699965278
+          ],
+          "resolution": [
+            0.002499899999999998,
+            0.0024999000000000006
+          ],
+          "nodata": -99999.0,
+          "dtype": "float32",
+          "valid_cells": 518241,
+          "nodata_fraction": 0.0,
+          "min": -1453.2265625,
+          "max": 13129.9580078125,
+          "mean": 199.99874877929688,
+          "unit": "nT"
+        }
+      }
+    },
+    {
+      "dataset": "dem",
+      "total_records": 186913,
+      "valid_records": 186913,
+      "invalid_records": 0,
+      "missing_values_total": 0,
+      "duplicate_records": 0,
+      "geometry_errors": 0,
+      "crs_problems": 1,
+      "flagged_outliers": 0,
+      "warnings": 1,
+      "errors": 0,
+      "missing_values": {},
+      "crs_problem_details": [
+        "raster file has no usable CRS (GDAL placeholder sphere); the provider's documented CRS EPSG:4283 is assigned"
+      ],
+      "warning_messages": [
+        "crs: raster file has no usable CRS (GDAL placeholder sphere); the provider's documented CRS EPSG:4283 is assigned"
+      ],
+      "error_messages": [],
+      "issues": [
+        {
+          "check": "crs",
+          "severity": "warning",
+          "count": 1,
+          "message": "raster file has no usable CRS (GDAL placeholder sphere); the provider's documented CRS EPSG:4283 is assigned",
+          "column": null,
+          "examples": []
+        }
+      ],
+      "extra": {
+        "raw_raster": {
+          "width": 457,
+          "height": 409,
+          "crs": "GEOGCS[\"unknown\",DATUM[\"unnamed\",SPHEROID[\"Spheroid\",6371229,298.257222101004]],PRIMEM[\"Greenwich\",0],UNIT[\"degree\",0.0174532925199433,AUTHORITY[\"EPSG\",\"9122\"]],AXIS[\"Latitude\",NORTH],AXIS[\"Longitude\",EAST]]",
+          "placeholder_crs": true,
+          "dtype": "float32",
+          "nodata": -999999.0
+        },
+        "raster": {
+          "crs": "EPSG:4283",
+          "width": 457,
+          "height": 409,
+          "bounds": [
+            138.99791666666667,
+            -21.502083333333335,
+            140.90208333333334,
+            -19.79791666666667
+          ],
+          "resolution": [
+            0.004166666666666679,
+            0.004166666666666665
+          ],
+          "nodata": -99999.0,
+          "dtype": "float32",
+          "valid_cells": 186913,
+          "nodata_fraction": 0.0,
+          "min": 36.946632385253906,
+          "max": 607.84619140625,
+          "mean": 296.04107666015625,
+          "unit": "m"
+        }
+      }
+    },
+    {
+      "dataset": "province",
+      "total_records": 4,
+      "valid_records": 4,
+      "invalid_records": 0,
+      "missing_values_total": 0,
+      "duplicate_records": 0,
+      "geometry_errors": 0,
+      "crs_problems": 0,
+      "flagged_outliers": 0,
+      "warnings": 1,
+      "errors": 0,
+      "missing_values": {
+        "name": 0,
+        "boundary_type": 0,
+        "age": 0
+      },
+      "crs_problem_details": [],
+      "warning_messages": [
+        "extent: only 24% of the dataset extent overlaps the study area"
+      ],
+      "error_messages": [],
+      "issues": [
+        {
+          "check": "extent",
+          "severity": "warning",
+          "count": 4,
+          "message": "only 24% of the dataset extent overlaps the study area",
+          "column": null,
+          "examples": []
+        }
+      ],
+      "extra": {
+        "extent_overlap_fraction": 0.2379,
+        "extent": [
+          137.9951,
+          -22.11393,
+          140.95517,
+          -17.52665
+        ]
+      }
+    },
+    {
+      "dataset": "local_government_areas",
+      "total_records": 4,
+      "valid_records": 4,
+      "invalid_records": 0,
+      "missing_values_total": 0,
+      "duplicate_records": 0,
+      "geometry_errors": 0,
+      "crs_problems": 0,
+      "flagged_outliers": 0,
+      "warnings": 1,
+      "errors": 0,
+      "missing_values": {
+        "name": 0,
+        "boundary_type": 0,
+        "lga_code": 0
+      },
+      "crs_problem_details": [],
+      "warning_messages": [
+        "extent: only 13% of the dataset extent overlaps the study area"
+      ],
+      "error_messages": [],
+      "issues": [
+        {
+          "check": "extent",
+          "severity": "warning",
+          "count": 4,
+          "message": "only 13% of the dataset extent overlaps the study area",
+          "column": null,
+          "examples": []
+        }
+      ],
+      "extra": {
+        "extent_overlap_fraction": 0.127,
+        "extent": [
+          137.9956,
+          -23.6962,
+          142.6096,
+          -18.1823
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,197 @@
+# Region: Mount Isa - Cloncurry corridor, Mount Isa Inlier, north-west Queensland.
+# All datasets are real public data (Geological Survey of Queensland and
+# Geoscience Australia, CC BY 4.0). See docs/datasets/dataset_catalog.md.
+
+region:
+  id: mount_isa
+  name: Mount Isa - Cloncurry corridor, Queensland, Australia
+  country: Australia
+  status: active
+  bbox: [139.0, -21.5, 140.9, -19.8]   # west, south, east, north (GDA94 lon/lat)
+  source_crs: EPSG:4283                # GDA94 geographic
+  projected_crs: EPSG:28354            # GDA94 / MGA zone 54, for distances and areas
+
+datasets:
+  geology:
+    title: Detailed solid geology (interpreted beneath cover)
+    data_type: geological
+    kind: arcgis_feature
+    url: https://spatial-gis.information.qld.gov.au/arcgis/rest/services/GeoscientificInformation/GeologyDetailed/MapServer/17
+    provider: Geological Survey of Queensland
+    licence: CC BY 4.0
+    simplify_deg: 0.0002
+    target_table: geological_units
+    field_map:
+      source_feature_id: objectid
+      unit_name: ru_name
+      rock_type: rock_type
+      lithology: lith_summ
+      dominant_rock: dom_rock
+      age: age
+      map_symbol: map_symbol
+    required: [source_feature_id, unit_name]
+
+  faults:
+    title: Detailed faults and shear zones
+    data_type: geological
+    kind: arcgis_feature
+    url: https://spatial-gis.information.qld.gov.au/arcgis/rest/services/GeoscientificInformation/GeologyDetailed/MapServer/4
+    provider: Geological Survey of Queensland
+    licence: CC BY 4.0
+    simplify_deg: 0.0002
+    target_table: geological_structures
+    field_map:
+      source_feature_id: objectid
+      name: name
+      structure_type: type
+      description: id_desc
+      mapping_scale: scale
+    required: [source_feature_id]
+
+  mineral_occurrences:
+    title: Mines and mineral occurrences (MINOCC)
+    data_type: mineral_occurrence
+    kind: arcgis_feature
+    url: https://spatial-gis.information.qld.gov.au/arcgis/rest/services/GeoscientificInformation/MiningResources/MapServer/12
+    provider: Geological Survey of Queensland
+    licence: CC BY 4.0
+    target_table: mineral_occurrences
+    field_map:
+      source_site_id: site_no
+      name: occur_name
+      main_commodity: main_commodity_code
+      commodities: all_commodities
+      site_type: site_type
+      mine_status: mine_status
+      size: deposit_size
+      location_method: loc_method
+      location_accuracy: loc_accuracy
+    required: [source_site_id]
+
+  geochemistry:
+    title: Inorganic geochemistry - ore elements (GA GEOCHEM database)
+    data_type: geochemical
+    kind: wfs
+    url: https://services.ga.gov.au/gis/inorganic-geochemistry/wfs
+    type_name: geochemistry:OreElements
+    provider: Geoscience Australia
+    licence: CC BY 4.0
+    # The WFS GeoJSON output has no 'crs' member (so readers assume WGS 84), but
+    # the coordinates equal the records' LAT_GDA94 / LONG_GDA94 fields (verified:
+    # max difference 5e-7 degrees), i.e. they are GDA94.
+    declared_crs: EPSG:4283
+    target_table: geochemical_samples
+    field_map:
+      sample_id: FINALISED_GEOCHEMISTRY_ID
+      site_id: SITE_ID
+      sample_type: SAMPLE_TYPE
+      material_class: MATERIAL_CLASS
+      group_type: GROUP_TYPE
+      lithology: LITHOLOGY
+      analysis_date: ANALYSIS_DATE_TIME
+      top_depth_m: TOP_DEPTH_M
+      base_depth_m: BASE_DEPTH_M
+    required: [sample_id]
+    # Analytes to carry into the long-format results table. Units are taken
+    # from the source column names and never converted silently.
+    analytes:
+      CU_PPM: {element: Cu, unit: ppm}
+      PB_PPM: {element: Pb, unit: ppm}
+      ZN_PPM: {element: Zn, unit: ppm}
+      AG_PPM: {element: Ag, unit: ppm}
+      AU_PPB: {element: Au, unit: ppb}
+      CO_PPM: {element: Co, unit: ppm}
+      MO_PPM: {element: Mo, unit: ppm}
+      AS_PPM: {element: As, unit: ppm}
+      FE2O3_TOTAL_WEIGHT_PERCENT: {element: Fe2O3T, unit: wt%}
+
+  gravity_stations:
+    title: Gravity data stations
+    data_type: geophysical
+    kind: arcgis_feature
+    url: https://spatial-gis.information.qld.gov.au/arcgis/rest/services/GeoscientificInformation/Geophysics/MapServer/9
+    provider: Geological Survey of Queensland
+    licence: CC BY 4.0
+    target_table: geophysical_measurements
+    # station_no is a survey number shared by all stations of a survey (3,632
+    # distinct values for 27,679 stations), so the service object id is the
+    # station identifier and the survey number is kept as an attribute.
+    field_map:
+      station_id: objectid
+      survey_number: station_no
+      elevation_m: rl_ahd_m
+      reliability: stn_reliab
+    required: [station_id]
+    measurements:
+      bouguer: {measurement_type: bouguer_anomaly_infinite_slab, unit: um/s2}
+      geoid_free_air: {measurement_type: free_air_anomaly, unit: um/s2}
+      observed_g: {measurement_type: observed_gravity, unit: um/s2}
+
+  magnetics:
+    title: Total magnetic intensity, reduced to pole (AWAGS 2019)
+    data_type: geophysical
+    kind: thredds_ncss
+    url: https://thredds.nci.org.au/thredds/ncss/grid/iv65/Geoscience_Australia_Geophysics_Reference_Data_Collection/national_geophysical_compilations/Magmap2019/Magmap2019-grid-tmi_rtp-AWAGS_MAG_2019.nc
+    variable: Band1
+    stride: 3
+    unit: nT
+    provider: Geoscience Australia
+    licence: CC BY 4.0
+    target_table: raster_layers
+
+  dem:
+    title: Digital elevation model relative to geoid (Gravmap 2019 support grid)
+    data_type: elevation
+    kind: thredds_ncss
+    url: https://thredds.nci.org.au/thredds/ncss/grid/iv65/Geoscience_Australia_Geophysics_Reference_Data_Collection/national_geophysical_compilations/Gravmap2019/Gravmap2019-grid-dem_geoid.nc
+    variable: Band1
+    stride: 1
+    unit: m
+    provider: Geoscience Australia
+    licence: CC BY 4.0
+    target_table: raster_layers
+
+  province:
+    title: Structural framework - Mount Isa Province outline
+    data_type: geographic
+    kind: arcgis_feature
+    url: https://spatial-gis.information.qld.gov.au/arcgis/rest/services/GeoscientificInformation/StructuralFramework/MapServer/103
+    provider: Geological Survey of Queensland
+    licence: CC BY 4.0
+    target_table: geographic_boundaries
+    field_map:
+      name: struct_name
+      boundary_type: rank
+      age: age
+    required: [name]
+
+  local_government_areas:
+    title: Local government area boundaries
+    data_type: geographic
+    kind: arcgis_feature
+    url: https://spatial-gis.information.qld.gov.au/arcgis/rest/services/Boundaries/AdminBoundariesFramework/MapServer/11
+    provider: Queensland Department of Resources
+    licence: CC BY 4.0
+    simplify_deg: 0.0005
+    target_table: geographic_boundaries
+    field_map:
+      name: lga
+      boundary_type: admintypename
+      lga_code: lga_code
+    required: [name]
+
+integration:
+  # Integrated analytical dataset: one row per geochemical sample with
+  # spatially joined context. Each join records its distance/match quality.
+  base: geochemistry
+  point_in_polygon: [geology]
+  nearest_line: [faults]
+  nearest_point:
+    mineral_occurrences: {max_distance_m: 20000, where: {main_commodity: Cu}}
+    gravity_stations: {max_distance_m: 5000, value_column: bouguer}
+  raster_sample: [magnetics, dem]
+
+attribution: >-
+  Contains data from the Geological Survey of Queensland and the Department of Resources (State of
+  Queensland, CC BY 4.0) and
+  Geoscience Australia (Commonwealth of Australia, CC BY 4.0).
